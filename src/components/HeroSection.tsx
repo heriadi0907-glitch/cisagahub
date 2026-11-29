@@ -7,6 +7,7 @@ import {
   type CisagaProfileSlide,
 } from '../utils/cisagaProfileSlides';
 import { ProductImage } from './ProductImage';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface HeroSectionProps {
   totalPartnerCount: number;
@@ -100,12 +101,13 @@ export function HeroSection({
             <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-2">
               CISAGA HUB · Digital UMKM Ecosystem Kecamatan Cisaga
             </p>
-            <h1
+            <ScrollRevealHeading
+              as="h1"
+              text="Connecting Local Business, Growing Together."
+              start="top 96%"
               className="font-display font-bold text-[#0F2744] tracking-tight leading-[1.08] mb-3"
               style={{ fontSize: 'clamp(2.05rem, 3.4vw, 2.9rem)', textWrap: 'balance' }}
-            >
-              Connecting Local Business, Growing Together.
-            </h1>
+            />
             <p className="text-sm sm:text-base leading-[1.58] text-[#475569] max-w-[48ch] mb-5">
               Setiap usaha memiliki potensi untuk berkembang.{' '}
               <strong className="font-semibold text-[#0F2744]">CISAGA HUB</strong> hadir sebagai

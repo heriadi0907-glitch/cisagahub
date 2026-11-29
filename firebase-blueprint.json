@@ -285,6 +285,240 @@
         "createdAt",
         "serverCreatedAt"
       ]
+    },
+    "TourismDestination": {
+      "title": "TourismDestination",
+      "description": "Data destinasi wisata dan rekreasi pada fitur Jelajah Cisaga di 11 desa Kecamatan Cisaga",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Wisata Alam",
+            "Air Terjun dan Curug",
+            "Wisata Sungai",
+            "Wisata Situ dan Bendungan",
+            "Rekreasi Keluarga",
+            "Wisata Sejarah",
+            "Wisata Budaya",
+            "Wisata Desa",
+            "Tempat Camping",
+            "Destinasi Kuliner"
+          ]
+        },
+        "village": {
+          "type": "string",
+          "enum": [
+            "Desa Bangunharja",
+            "Desa Cisaga",
+            "Desa Danasari",
+            "Desa Girimukti",
+            "Desa Karyamulya",
+            "Desa Kepel",
+            "Desa Mekarmukti",
+            "Desa Sidamulya",
+            "Desa Sukahurip",
+            "Desa Tanjungjaya",
+            "Desa Wangunjaya"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "officialPhotos": {
+          "type": "array"
+        },
+        "openingHours": {
+          "type": "array"
+        },
+        "facilities": {
+          "type": "array"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "google_places"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Aktif",
+            "Menunggu Verifikasi",
+            "Perlu Diperiksa",
+            "Tutup Permanen",
+            "Nonaktif"
+          ]
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "userRatingCount": {
+          "type": "number"
+        },
+        "ticketPrice": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "website": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "googleMapsUri": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 350
+        },
+        "operationalStatus": {
+          "type": "string",
+          "enum": [
+            "",
+            "OPERATIONAL",
+            "CLOSED_TEMPORARILY",
+            "CLOSED_PERMANENTLY",
+            "FUTURE_OPENING"
+          ]
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "verifiedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "needsReviewReason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "serverCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "village",
+        "description",
+        "address",
+        "officialPhotos",
+        "openingHours",
+        "facilities",
+        "source",
+        "status",
+        "createdAt",
+        "serverCreatedAt"
+      ]
+    },
+    "TourismSyncLog": {
+      "title": "TourismSyncLog",
+      "description": "Catatan riwayat sinkronisasi Google Maps Places API untuk direktori Jelajah Cisaga",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "triggeredBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["manual", "scheduled"]
+        },
+        "scannedCount": {
+          "type": "number"
+        },
+        "addedPendingCount": {
+          "type": "number"
+        },
+        "updatedCount": {
+          "type": "number"
+        },
+        "flaggedCount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["success", "partial", "unconfigured", "error"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "syncedAt": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "serverSyncedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "triggeredBy",
+        "mode",
+        "scannedCount",
+        "addedPendingCount",
+        "updatedCount",
+        "flaggedCount",
+        "status",
+        "note",
+        "syncedAt",
+        "serverSyncedAt"
+      ]
     }
   },
   "firestore": {
@@ -311,6 +545,19 @@
         "$ref": "#/entities/CustomerTestimonial"
       },
       "description": "Testimoni pelanggan terkurasi admin untuk social proof UMKM"
+    },
+    "/tourism_destinations/{destinationId}": {
+      "schema": {
+        "$ref": "#/entities/TourismDestination"
+      },
+      "description": "Direktori wisata Jelajah Cisaga di 11 desa Kecamatan Cisaga"
+    },
+    "/tourism_sync_logs/{syncId}": {
+      "schema": {
+        "$ref": "#/entities/TourismSyncLog"
+      },
+      "description": "Log sinkronisasi Google Maps Places API untuk admin Jelajah Cisaga"
     }
   }
 }
+

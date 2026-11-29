@@ -8,6 +8,7 @@ import {
   isListingSaved,
 } from '../utils/umkmLogic';
 import { ProductImage } from './ProductImage';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface PremiumTopSectionProps {
   premiumListings: UmkmListing[];
@@ -35,9 +36,11 @@ export function PremiumTopSection({
               <Crown className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Promosi UMKM · Mitra Premium Posisi Teratas</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight">
-              UMKM Premium Pilihan CISAGA HUB
-            </h2>
+            <ScrollRevealHeading
+              as="h2"
+              text="UMKM Premium Pilihan CISAGA HUB"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight"
+            />
           </div>
           <p className="text-sm text-[#475569] tabular-nums">
             <span className="font-semibold text-[#0F2744]">{premiumListings.length}</span>{' '}

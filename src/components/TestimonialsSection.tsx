@@ -2,6 +2,7 @@ import { ArrowUpRight, MessageSquareQuote, Star } from 'lucide-react';
 import { useMemo } from 'react';
 import type { CustomerTestimonial } from '../types/umkm';
 import { getTestimonialStats } from '../utils/umkmLogic';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface TestimonialsSectionProps {
   testimonials: CustomerTestimonial[];
@@ -41,9 +42,11 @@ export function TestimonialsSection({
             <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
               Testimoni Pelanggan · Social Proof UMKM Cisaga
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-1.5">
-              Apa Kata Pembeli Tentang UMKM Terdaftar
-            </h2>
+            <ScrollRevealHeading
+              as="h2"
+              text="Apa Kata Pembeli Tentang UMKM Terdaftar"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-1.5"
+            />
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Pengalaman nyata pelanggan, instansi, dan mitra reseller yang telah bertransaksi
               langsung dengan pelaku usaha lokal Kecamatan Cisaga.

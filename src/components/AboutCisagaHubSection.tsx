@@ -11,6 +11,7 @@ import {
   Target,
 } from 'lucide-react';
 import { CISAGA_HUB_LOGO_PATH } from './BrandLogo';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 const LOGO_PHILOSOPHY_ITEMS = [
   {
@@ -166,9 +167,11 @@ export function AboutCisagaHubSection() {
               <p className="text-xs font-semibold tracking-wide text-[#EA580C] mb-1">
                 Tentang CISAGA HUB · Filosofi &amp; Makna Logo
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-2">
-                Pusat Penghubung Potensi &amp; Pelaku UMKM Kecamatan Cisaga
-              </h2>
+              <ScrollRevealHeading
+                as="h2"
+                text="Pusat Penghubung Potensi & Pelaku UMKM Kecamatan Cisaga"
+                className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-2"
+              />
               <p className="text-sm text-[#475569] leading-relaxed">
                 Cisaga Hub merupakan platform digital yang hadir sebagai pusat informasi, promosi,
                 dan pengembangan Usaha Mikro, Kecil, dan Menengah (UMKM) di Kecamatan Cisaga,
@@ -364,6 +367,75 @@ export function AboutCisagaHubSection() {
             <p className="font-display text-sm font-bold text-[#0F2744]">
               Cisaga Hub — Menghubungkan Potensi Lokal, Membangun Ekonomi Digital.
             </p>
+          </div>
+        </div>
+
+        {/* Profil Pengelola: DI BALIK CISAGA HUB */}
+        <div
+          id="di-balik-cisaga-hub"
+          data-testid="behind-cisaga-hub-section"
+          className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+            <div className="lg:col-span-4 space-y-3">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
+                  Profil Pengelola · Ekosistem CISAGA HUB
+                </p>
+                <ScrollRevealHeading
+                  as="h3"
+                  text="DI BALIK CISAGA HUB"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight leading-snug"
+                />
+              </div>
+
+              <div className="pt-3 border-t border-[#E2E8F0] space-y-2 text-xs">
+                <div>
+                  <p className="text-[#64748B]">Dikembangkan &amp; Dikelola oleh</p>
+                  <p className="font-semibold text-[#0F2744] mt-0.5">Heriadi</p>
+                </div>
+                <div>
+                  <p className="text-[#64748B]">Identitas Pengelola &amp; Layanan Kreatif</p>
+                  <p className="font-display text-sm font-bold text-[#0F2744] mt-0.5">
+                    HERIADI DIGITAL CREATIVE
+                  </p>
+                  <p className="text-[#475569] italic mt-0.5">
+                    &ldquo;Creative Ideas, Digital Solutions.&rdquo;
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <p>
+                Cisaga Hub merupakan inisiatif digital yang dikembangkan oleh{' '}
+                <strong className="font-semibold text-[#0F2744]">Heriadi</strong> sebagai upaya
+                mendukung perkembangan UMKM lokal melalui pemanfaatan teknologi digital.
+              </p>
+              <p>
+                Dalam pengembangannya, Cisaga Hub dikelola oleh{' '}
+                <strong className="font-semibold text-[#0F2744]">Heriadi Digital Creative</strong>,
+                sebuah layanan kreatif digital yang berfokus pada pembuatan dan pengembangan website
+                profesional.
+              </p>
+              <p>
+                Selain mengembangkan Cisaga Hub, Heriadi Digital Creative juga menyediakan layanan
+                pembuatan website untuk UMKM, bisnis, perusahaan, organisasi, komunitas, dan
+                kebutuhan personal branding.
+              </p>
+              <p className="font-medium text-[#0F2744]">
+                Kami percaya bahwa setiap usaha memiliki potensi untuk berkembang melalui teknologi
+                digital.
+              </p>
+              <div className="pt-1">
+                <a
+                  href="#layanan-website"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C2410C] hover:text-[#0F2744] hover:underline underline-offset-4 transition-colors"
+                >
+                  <span>Lihat Layanan &amp; Paket Website Heriadi Digital Creative &rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

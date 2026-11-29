@@ -1,5 +1,5 @@
 import { CheckCircle2, Clock, Loader2, Mail, MapPin, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import type { ContactMessage, ContactMessageFormData } from '../types/umkm';
 import {
   CONTACT_TOPICS,
@@ -7,9 +7,17 @@ import {
   getContactStatusLabel,
   validateContactMessageForm,
 } from '../utils/umkmLogic';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
+
+export interface ContactPrefillDraft {
+  subject: string;
+  message: string;
+  token: number;
+}
 
 interface ContactSectionProps {
   onSubmitContactMessage: (data: ContactMessageFormData) => Promise<ContactMessage>;
+  prefillDraft?: ContactPrefillDraft | null;
 }
 
 const createInitialForm = (): ContactMessageFormData => ({
@@ -21,12 +29,24 @@ const createInitialForm = (): ContactMessageFormData => ({
   website: '',
 });
 
-export function ContactSection({ onSubmitContactMessage }: ContactSectionProps) {
+export function ContactSection({ onSubmitContactMessage, prefillDraft }: ContactSectionProps) {
   const [form, setForm] = useState<ContactMessageFormData>(() => createInitialForm());
   const [errors, setErrors] = useState<Partial<Record<keyof ContactMessageFormData, string>>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [sentMessage, setSentMessage] = useState<ContactMessage | null>(null);
+
+  useEffect(() => {
+    if (!prefillDraft) return;
+    setSentMessage(null);
+    setSubmitError(null);
+    setErrors((prev) => ({ ...prev, subject: undefined, message: undefined }));
+    setForm((prev) => ({
+      ...prev,
+      subject: prefillDraft.subject,
+      message: prefillDraft.message,
+    }));
+  }, [prefillDraft]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -71,9 +91,11 @@ export function ContactSection({ onSubmitContactMessage }: ContactSectionProps) 
           <p className="text-xs font-semibold text-[#C2410C] mb-1">
             Hubungi Saya · Langsung ke Web Portal Admin
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight text-balance mb-2">
-            Kirim Pesan Langsung ke Portal Admin
-          </h2>
+          <ScrollRevealHeading
+            as="h2"
+            text="Kirim Pesan Langsung ke Portal Admin"
+            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight text-balance mb-2"
+          />
           <p className="text-sm text-[#475569] leading-relaxed mb-4">
             Punya pertanyaan seputar promosi UMKM Premium, kerja sama reseller, pendampingan
             pendaftaran, atau masukan platform? Pesan Anda masuk langsung ke kotak masuk Panel Admin

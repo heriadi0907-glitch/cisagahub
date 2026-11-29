@@ -4,15 +4,18 @@ import { AboutCisagaHubSection } from './components/AboutCisagaHubSection';
 import { AdminLoginView } from './components/AdminLoginView';
 import { AdminPanelView } from './components/AdminPanelView';
 import { CatalogSection } from './components/CatalogSection';
-import { ContactSection } from './components/ContactSection';
+import { ContactSection, type ContactPrefillDraft } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { HeriadiCreativeSection } from './components/HeriadiCreativeSection';
 import { HeroSection } from './components/HeroSection';
+import { JelajahCisagaSection } from './components/JelajahCisagaSection';
 import { Navbar, type AppView } from './components/Navbar';
 import { PartnerRegistrationSection } from './components/PartnerRegistrationSection';
 import { PremiumTopSection } from './components/PremiumTopSection';
 import { ProductModal } from './components/ProductModal';
 import { SavedPromoDrawer } from './components/SavedPromoDrawer';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { TourismDetailModal } from './components/TourismDetailModal';
 import { VillageExplorerSection } from './components/VillageExplorerSection';
 import { CISAGA_VILLAGES } from './data/cisagaData';
 import { auth, googleProvider } from './firebase';
@@ -38,6 +41,22 @@ import {
   updateAdminListingInFirestore,
   updateContactStatusInFirestore,
 } from './services/firestoreService';
+import {
+  createTourismDestinationInFirestore,
+  deleteTourismDestinationInFirestore,
+  subscribeAllTourismAdmin,
+  subscribePublicActiveTourism,
+  subscribeTourismSyncLogsAdmin,
+  syncGooglePlacesToFirestore,
+  updateTourismDestinationInFirestore,
+  updateTourismStatusInFirestore,
+} from './services/tourismFirestoreService';
+import type {
+  TourismDestination,
+  TourismDestinationFormData,
+  TourismStatus,
+  TourismSyncLog,
+} from './types/tourism';
 import type {
   AdminUmkmFormData,
   ContactMessage,
@@ -102,16 +121,21 @@ export default function App() {
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
   const [selectedListing, setSelectedListing] = useState<UmkmListing | null>(null);
+  const [selectedDestination, setSelectedDestination] = useState<TourismDestination | null>(null);
   const [isSavedDrawerOpen, setIsSavedDrawerOpen] = useState<boolean>(false);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   const [feedbackHasSavedAction, setFeedbackHasSavedAction] = useState<boolean>(false);
+  const [contactPrefillDraft, setContactPrefillDraft] = useState<ContactPrefillDraft | null>(null);
 
-  // Firestore-backed UMKM listings & admin inbox messages
+  // Firestore-backed UMKM listings, Jelajah Cisaga tourism & admin inbox messages
   const [publicListings, setPublicListings] = useState<UmkmListing[]>([]);
   const [adminListings, setAdminListings] = useState<UmkmListing[]>([]);
   const [adminMessages, setAdminMessages] = useState<ContactMessage[]>([]);
   const [publicTestimonials, setPublicTestimonials] = useState<CustomerTestimonial[]>([]);
   const [adminTestimonials, setAdminTestimonials] = useState<CustomerTestimonial[]>([]);
+  const [publicTourism, setPublicTourism] = useState<TourismDestination[]>([]);
+  const [adminTourism, setAdminTourism] = useState<TourismDestination[]>([]);
+  const [tourismSyncLogs, setTourismSyncLogs] = useState<TourismSyncLog[]>([]);
 
   // Firebase Auth state for Admin Panel
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -146,7 +170,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [feedbackMessage]);
 
-  // Public real-time Firestore subscription for active UMKM listings & published testimonials
+  // Public real-time Firestore subscription for active UMKM listings, testimonials & Jelajah Cisaga
   useEffect(() => {
     const unsubscribeListings = subscribePublicActiveListings((listings) => {
       setPublicListings(listings);
@@ -154,9 +178,13 @@ export default function App() {
     const unsubscribeTestimonials = subscribePublicTestimonials((testimonials) => {
       setPublicTestimonials(testimonials);
     });
+    const unsubscribeTourism = subscribePublicActiveTourism((destinations) => {
+      setPublicTourism(destinations);
+    });
     return () => {
       unsubscribeListings();
       unsubscribeTestimonials();
+      unsubscribeTourism();
     };
   }, []);
 
@@ -187,6 +215,8 @@ export default function App() {
           setAdminListings([]);
           setAdminMessages([]);
           setAdminTestimonials([]);
+          setAdminTourism([]);
+          setTourismSyncLogs([]);
           setAuthError(
             `Akses ditolak. Akun ${deniedEmail} tidak memiliki izin akses Panel Admin.`
           );
@@ -217,11 +247,19 @@ export default function App() {
     const unsubscribeTestimonials = subscribeAllTestimonialsAdmin((testimonials) => {
       setAdminTestimonials(testimonials);
     });
+    const unsubscribeTourism = subscribeAllTourismAdmin((destinations) => {
+      setAdminTourism(destinations);
+    });
+    const unsubscribeSyncLogs = subscribeTourismSyncLogsAdmin((logs) => {
+      setTourismSyncLogs(logs);
+    });
 
     return () => {
       unsubscribeListings();
       unsubscribeContacts();
       unsubscribeTestimonials();
+      unsubscribeTourism();
+      unsubscribeSyncLogs();
     };
   }, [isAuthReady, isAuthorizedAdmin]);
 
@@ -321,6 +359,8 @@ export default function App() {
       setAdminListings([]);
       setAdminMessages([]);
       setAdminTestimonials([]);
+      setAdminTourism([]);
+      setTourismSyncLogs([]);
       setFeedbackMessage('Sesi admin telah diakhiri.');
     } catch {
       setFeedbackMessage('Gagal keluar dari sesi admin.');
@@ -431,6 +471,18 @@ export default function App() {
     return prepareFirestoreImageDataUrl(file);
   };
 
+  const handlePrefillServiceInquiry = (subject: string, message: string) => {
+    setContactPrefillDraft({ subject, message, token: Date.now() });
+    setFeedbackHasSavedAction(false);
+    setFeedbackMessage(
+      'Pesan pemesanan telah disiapkan di formulir Hubungi Saya (nomor WhatsApp pengelola belum dikonfigurasi di sistem).'
+    );
+    const contactEl = document.getElementById('hubungi-kami');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleSubmitContactMessage = async (
     data: ContactMessageFormData
   ): Promise<ContactMessage> => {
@@ -489,6 +541,60 @@ export default function App() {
     }
   };
 
+  const handleCreateTourism = async (data: TourismDestinationFormData): Promise<void> => {
+    const created = await createTourismDestinationInFirestore(data);
+    setFeedbackMessage(`Destinasi ${created.name} (${created.village}) berhasil disimpan.`);
+  };
+
+  const handleUpdateTourism = async (
+    id: string,
+    data: TourismDestinationFormData
+  ): Promise<void> => {
+    const target = adminTourism.find((t) => t.id === id);
+    if (!target) throw new Error('Destinasi wisata tidak ditemukan.');
+    await updateTourismDestinationInFirestore(target, data);
+    setFeedbackMessage(`Destinasi ${data.name} berhasil diperbarui.`);
+  };
+
+  const handleChangeTourismStatus = async (
+    id: string,
+    nextStatus: TourismStatus
+  ): Promise<void> => {
+    const target = adminTourism.find((t) => t.id === id);
+    if (!target) return;
+    await updateTourismStatusInFirestore(target, nextStatus);
+    setFeedbackMessage(`Status ${target.name} diubah menjadi ${nextStatus}.`);
+  };
+
+  const handleDeleteTourism = async (id: string): Promise<void> => {
+    const target = adminTourism.find((t) => t.id === id);
+    await deleteTourismDestinationInFirestore(id);
+    if (target) {
+      setFeedbackMessage(`Destinasi ${target.name} telah dihapus.`);
+    }
+  };
+
+  const handleSyncGooglePlaces = async (): Promise<void> => {
+    try {
+      const result = await syncGooglePlacesToFirestore(
+        adminTourism,
+        firebaseUser?.email || 'admin',
+        'manual'
+      );
+      if (!result.response.configured) {
+        setFeedbackMessage(result.response.message);
+      } else {
+        setFeedbackMessage(
+          `Sinkronisasi selesai: ${result.addedPendingCount} kandidat baru (Menunggu Verifikasi), ${result.updatedCount} diperbarui, ${result.flaggedCount} ditandai.`
+        );
+      }
+    } catch (err) {
+      setFeedbackMessage(
+        err instanceof Error ? err.message : 'Gagal menjalankan sinkronisasi Google Maps.'
+      );
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F2744]">
       <Navbar
@@ -524,6 +630,13 @@ export default function App() {
               onCreateTestimonial={handleCreateTestimonial}
               onToggleTestimonialPublish={handleToggleTestimonialPublish}
               onDeleteTestimonial={handleDeleteTestimonial}
+              tourismDestinations={adminTourism}
+              tourismSyncLogs={tourismSyncLogs}
+              onCreateTourism={handleCreateTourism}
+              onUpdateTourism={handleUpdateTourism}
+              onChangeTourismStatus={handleChangeTourismStatus}
+              onDeleteTourism={handleDeleteTourism}
+              onSyncGooglePlaces={handleSyncGooglePlaces}
               onLogout={handleAdminLogout}
             />
           ) : (
@@ -583,6 +696,11 @@ export default function App() {
               onFilterByVillage={handleFilterByVillage}
             />
 
+            <JelajahCisagaSection
+              destinations={publicTourism}
+              onSelectDestination={setSelectedDestination}
+            />
+
             <AboutCisagaHubSection />
 
             <TestimonialsSection
@@ -603,7 +721,12 @@ export default function App() {
               onOpenAdmin={handleOpenAdmin}
             />
 
-            <ContactSection onSubmitContactMessage={handleSubmitContactMessage} />
+            <HeriadiCreativeSection onPrefillContact={handlePrefillServiceInquiry} />
+
+            <ContactSection
+              onSubmitContactMessage={handleSubmitContactMessage}
+              prefillDraft={contactPrefillDraft}
+            />
           </>
         )}
       </main>
@@ -615,6 +738,11 @@ export default function App() {
         savedItems={savedItems}
         onClose={() => setSelectedListing(null)}
         onSaveListing={handleSaveFromModal}
+      />
+
+      <TourismDetailModal
+        destination={selectedDestination}
+        onClose={() => setSelectedDestination(null)}
       />
 
       <SavedPromoDrawer

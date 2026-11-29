@@ -76,6 +76,17 @@ export function Navbar({
             Direktori
           </a>
           <a
+            href="#jelajah-cisaga"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              onNavigatePublic('#jelajah-cisaga');
+            }}
+            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
+          >
+            Jelajah Cisaga
+          </a>
+          <a
             href="#daftar-mitra"
             onClick={(e) => {
               e.preventDefault();
@@ -209,6 +220,17 @@ export function Navbar({
             className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
           >
             Direktori Desa
+          </a>
+          <a
+            href="#jelajah-cisaga"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              onNavigatePublic('#jelajah-cisaga');
+            }}
+            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
+          >
+            Jelajah Cisaga
           </a>
           <a
             href="#daftar-mitra"

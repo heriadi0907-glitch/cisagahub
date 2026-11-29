@@ -23,11 +23,15 @@ test('firestore.rules covers every collection declared in firebase-blueprint.jso
   assert.ok(blueprint.firestore['/umkm_listings/{listingId}']);
   assert.ok(blueprint.firestore['/admins/{userId}']);
   assert.ok(blueprint.firestore['/testimonials/{testimonialId}']);
+  assert.ok(blueprint.firestore['/tourism_destinations/{destinationId}']);
+  assert.ok(blueprint.firestore['/tourism_sync_logs/{syncId}']);
 
   assert.match(rulesSource, /match \/contacts\/\{contactId\}/);
   assert.match(rulesSource, /match \/umkm_listings\/\{listingId\}/);
   assert.match(rulesSource, /match \/admins\/\{userId\}/);
   assert.match(rulesSource, /match \/testimonials\/\{testimonialId\}/);
+  assert.match(rulesSource, /match \/tourism_destinations\/\{destinationId\}/);
+  assert.match(rulesSource, /match \/tourism_sync_logs\/\{syncId\}/);
 });
 
 test('firestore.rules enforces Dirty Dozen security invariants on contacts and umkm_listings', () => {
@@ -79,4 +83,32 @@ test('firestore.rules enforces Dirty Dozen security invariants on contacts and u
   assert.doesNotMatch(rulesSource, /price >= 1000/);
   assert.doesNotMatch(rulesSource, /price <= 100000000/);
 });
+
+test('firestore.rules enforces Jelajah Cisaga tourism_destinations and tourism_sync_logs invariants', () => {
+  assert.match(
+    rulesSource,
+    /match \/tourism_destinations\/\{destinationId\}[\s\S]*allow get:\s*if isValidId\(destinationId\) && \(existing\(\)\.status == 'Aktif' \|\| isAdmin\(\)\);/
+  );
+  assert.match(
+    rulesSource,
+    /match \/tourism_destinations\/\{destinationId\}[\s\S]*allow list:\s*if resource\.data\.status == 'Aktif' \|\| isBootstrappedAdmin\(\);/
+  );
+  assert.match(
+    rulesSource,
+    /match \/tourism_destinations\/\{destinationId\}[\s\S]*allow create:\s*if isAdmin\(\) &&[\s\S]*isValidTourismDestinationCreate\(incoming\(\), destinationId\);/
+  );
+  assert.match(
+    rulesSource,
+    /match \/tourism_destinations\/\{destinationId\}[\s\S]*allow update:\s*if isAdmin\(\) &&[\s\S]*isValidTourismDestinationUpdate\(incoming\(\), existing\(\), destinationId\);/
+  );
+  assert.match(rulesSource, /function isValidTourismCategory\(category\)/);
+  assert.match(rulesSource, /'Air Terjun dan Curug'/);
+  assert.match(rulesSource, /'Wisata Situ dan Bendungan'/);
+  assert.match(rulesSource, /'Destinasi Kuliner'/);
+  assert.match(
+    rulesSource,
+    /match \/tourism_sync_logs\/\{syncId\}[\s\S]*allow list:\s*if isBootstrappedAdmin\(\);[\s\S]*allow update:\s*if false;/
+  );
+});
+
 

@@ -28,7 +28,8 @@ service cloud.firestore {
 
     function isBootstrappedAdmin() {
       return isSignedIn() &&
-        request.auth.token.email in [
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() in [
           'herzz@smkn2banjar-jabar.sch.id',
           'heriadi0907@gmail.com'
         ] &&
@@ -55,9 +56,30 @@ service cloud.firestore {
       ];
     }
 
+    function isValidTourismCategory(category) {
+      return category in [
+        'Wisata Alam',
+        'Air Terjun dan Curug',
+        'Wisata Sungai',
+        'Wisata Situ dan Bendungan',
+        'Rekreasi Keluarga',
+        'Wisata Sejarah',
+        'Wisata Budaya',
+        'Wisata Desa',
+        'Tempat Camping',
+        'Destinasi Kuliner'
+      ];
+    }
+
     function isValidSocialLinkValue(val) {
       return val is string &&
         val.size() <= 200 &&
+        (val == '' || val.matches('^https?://[^\\s<>]+$'));
+    }
+
+    function isValidSafeHttpUrl(val, maxLen) {
+      return val is string &&
+        val.size() <= maxLen &&
         (val == '' || val.matches('^https?://[^\\s<>]+$'));
     }
 
@@ -395,6 +417,259 @@ service cloud.firestore {
         isValidId(testimonialId) &&
         isValidTestimonialUpdate(incoming(), existing(), testimonialId);
       allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    function isValidTourismDestinationShape(data, destinationId) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'category',
+          'village',
+          'description',
+          'address',
+          'officialPhotos',
+          'openingHours',
+          'facilities',
+          'source',
+          'status',
+          'createdAt',
+          'serverCreatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'name',
+          'category',
+          'village',
+          'description',
+          'address',
+          'officialPhotos',
+          'openingHours',
+          'facilities',
+          'source',
+          'status',
+          'placeId',
+          'latitude',
+          'longitude',
+          'rating',
+          'userRatingCount',
+          'ticketPrice',
+          'phone',
+          'website',
+          'googleMapsUri',
+          'operationalStatus',
+          'lastSyncedAt',
+          'verifiedAt',
+          'needsReviewReason',
+          'createdAt',
+          'serverCreatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == destinationId &&
+        data.id.size() >= 2 &&
+        data.id.size() <= 80 &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 120 &&
+        data.category is string &&
+        isValidTourismCategory(data.category) &&
+        data.village is string &&
+        isValidVillage(data.village) &&
+        data.description is string &&
+        data.description.size() <= 2000 &&
+        data.address is string &&
+        data.address.size() <= 300 &&
+        data.officialPhotos is list &&
+        data.officialPhotos.size() <= 6 &&
+        (data.officialPhotos.size() == 0 || (data.officialPhotos[0] is string && data.officialPhotos[0].size() <= 260000)) &&
+        data.openingHours is list &&
+        data.openingHours.size() <= 10 &&
+        (data.openingHours.size() == 0 || (data.openingHours[0] is string && data.openingHours[0].size() <= 120)) &&
+        data.facilities is list &&
+        data.facilities.size() <= 20 &&
+        (data.facilities.size() == 0 || (data.facilities[0] is string && data.facilities[0].size() <= 80)) &&
+        data.source in ['manual', 'google_places'] &&
+        data.status in [
+          'Aktif',
+          'Menunggu Verifikasi',
+          'Perlu Diperiksa',
+          'Tutup Permanen',
+          'Nonaktif'
+        ] &&
+        (!('placeId' in data.keys()) || (
+          data.placeId is string &&
+          data.placeId.size() >= 5 &&
+          data.placeId.size() <= 180 &&
+          data.placeId.matches('^[a-zA-Z0-9_\\-]+$')
+        )) &&
+        (!('latitude' in data.keys()) || (
+          data.latitude is number &&
+          data.latitude >= -90 &&
+          data.latitude <= 90
+        )) &&
+        (!('longitude' in data.keys()) || (
+          data.longitude is number &&
+          data.longitude >= -180 &&
+          data.longitude <= 180
+        )) &&
+        (!('rating' in data.keys()) || (
+          data.rating is number &&
+          data.rating >= 0 &&
+          data.rating <= 5
+        )) &&
+        (!('userRatingCount' in data.keys()) || (
+          data.userRatingCount is number &&
+          data.userRatingCount >= 0
+        )) &&
+        (!('ticketPrice' in data.keys()) || (
+          data.ticketPrice is string &&
+          data.ticketPrice.size() <= 120
+        )) &&
+        (!('phone' in data.keys()) || (
+          data.phone is string &&
+          data.phone.size() <= 30
+        )) &&
+        (!('website' in data.keys()) || isValidSafeHttpUrl(data.website, 250)) &&
+        (!('googleMapsUri' in data.keys()) || isValidSafeHttpUrl(data.googleMapsUri, 350)) &&
+        (!('operationalStatus' in data.keys()) || (
+          data.operationalStatus in [
+            '',
+            'OPERATIONAL',
+            'CLOSED_TEMPORARILY',
+            'CLOSED_PERMANENTLY',
+            'FUTURE_OPENING'
+          ]
+        )) &&
+        (!('lastSyncedAt' in data.keys()) || (
+          data.lastSyncedAt is string &&
+          data.lastSyncedAt.size() <= 40
+        )) &&
+        (!('verifiedAt' in data.keys()) || (
+          data.verifiedAt is string &&
+          data.verifiedAt.size() <= 40
+        )) &&
+        (!('needsReviewReason' in data.keys()) || (
+          data.needsReviewReason is string &&
+          data.needsReviewReason.size() <= 200
+        )) &&
+        data.createdAt is string &&
+        data.createdAt.size() >= 4 &&
+        data.createdAt.size() <= 40 &&
+        data.serverCreatedAt is timestamp;
+    }
+
+    function isValidTourismDestinationCreate(data, destinationId) {
+      return isValidTourismDestinationShape(data, destinationId) &&
+        data.serverCreatedAt == request.time;
+    }
+
+    function isValidTourismDestinationUpdate(data, prev, destinationId) {
+      return isValidTourismDestinationShape(data, destinationId) &&
+        data.id == prev.id &&
+        data.createdAt == prev.createdAt &&
+        data.serverCreatedAt == prev.serverCreatedAt &&
+        (
+          data.diff(prev).affectedKeys().hasOnly(['status', 'verifiedAt', 'needsReviewReason']) ||
+          data.diff(prev).affectedKeys().hasOnly([
+            'name',
+            'category',
+            'village',
+            'description',
+            'address',
+            'officialPhotos',
+            'openingHours',
+            'facilities',
+            'source',
+            'status',
+            'placeId',
+            'latitude',
+            'longitude',
+            'rating',
+            'userRatingCount',
+            'ticketPrice',
+            'phone',
+            'website',
+            'googleMapsUri',
+            'operationalStatus',
+            'lastSyncedAt',
+            'verifiedAt',
+            'needsReviewReason'
+          ])
+        );
+    }
+
+    match /tourism_destinations/{destinationId} {
+      allow get: if isValidId(destinationId) && (existing().status == 'Aktif' || isAdmin());
+      allow list: if resource.data.status == 'Aktif' || isBootstrappedAdmin();
+      allow create: if isAdmin() &&
+        isValidId(destinationId) &&
+        isValidTourismDestinationCreate(incoming(), destinationId);
+      allow update: if isAdmin() &&
+        isValidId(destinationId) &&
+        isValidTourismDestinationUpdate(incoming(), existing(), destinationId);
+      allow delete: if isAdmin() && isValidId(destinationId);
+    }
+
+    function isValidTourismSyncLogShape(data, syncId) {
+      return data.keys().hasAll([
+          'id',
+          'triggeredBy',
+          'mode',
+          'scannedCount',
+          'addedPendingCount',
+          'updatedCount',
+          'flaggedCount',
+          'status',
+          'note',
+          'syncedAt',
+          'serverSyncedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'triggeredBy',
+          'mode',
+          'scannedCount',
+          'addedPendingCount',
+          'updatedCount',
+          'flaggedCount',
+          'status',
+          'note',
+          'syncedAt',
+          'serverSyncedAt'
+        ]) &&
+        data.id is string &&
+        data.id == syncId &&
+        data.id.size() >= 4 &&
+        data.id.size() <= 80 &&
+        data.triggeredBy is string &&
+        data.triggeredBy.size() >= 2 &&
+        data.triggeredBy.size() <= 120 &&
+        data.mode in ['manual', 'scheduled'] &&
+        data.scannedCount is number &&
+        data.scannedCount >= 0 &&
+        data.addedPendingCount is number &&
+        data.addedPendingCount >= 0 &&
+        data.updatedCount is number &&
+        data.updatedCount >= 0 &&
+        data.flaggedCount is number &&
+        data.flaggedCount >= 0 &&
+        data.status in ['success', 'partial', 'unconfigured', 'error'] &&
+        data.note is string &&
+        data.note.size() <= 300 &&
+        data.syncedAt is string &&
+        data.syncedAt.size() >= 4 &&
+        data.syncedAt.size() <= 40 &&
+        data.serverSyncedAt is timestamp;
+    }
+
+    match /tourism_sync_logs/{syncId} {
+      allow get: if isValidId(syncId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isAdmin() &&
+        isValidId(syncId) &&
+        isValidTourismSyncLogShape(incoming(), syncId) &&
+        incoming().serverSyncedAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(syncId);
     }
   }
 }

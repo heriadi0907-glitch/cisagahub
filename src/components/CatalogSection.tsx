@@ -15,6 +15,7 @@ import {
   splitTextByHighlight,
 } from '../utils/umkmLogic';
 import { ProductImage } from './ProductImage';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface CatalogSectionProps {
   listings: UmkmListing[];
@@ -182,9 +183,11 @@ export function CatalogSection({
             <p className="text-xs font-semibold text-[#C2410C] mb-1">
               Katalog Produk &amp; Kategori UMKM · CISAGA HUB
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight">
-              Semua UMKM &amp; Produk Unggulan Cisaga
-            </h2>
+            <ScrollRevealHeading
+              as="h2"
+              text="Semua UMKM & Produk Unggulan Cisaga"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight"
+            />
           </div>
           <p className="text-sm text-[#475569] tabular-nums">
             Menampilkan <span className="font-semibold text-[#0F2744]">{listings.length}</span> dari{' '}

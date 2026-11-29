@@ -2,6 +2,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import type { UmkmListing, VillageInfo } from '../types/umkm';
 import { buildUmkmAutoChatMessage, buildWhatsAppUrl } from '../utils/umkmLogic';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface VillageExplorerSectionProps {
   villages: VillageInfo[];
@@ -33,9 +34,11 @@ export function VillageExplorerSection({
           <p className="text-xs font-semibold text-[#C2410C] mb-1">
             Direktori UMKM · {villages.length} Desa di Kecamatan Cisaga, Kab. Ciamis, Jawa Barat
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2">
-            Direktori Usaha Lokal Setiap Desa di Kecamatan Cisaga, Kabupaten Ciamis, Jawa Barat
-          </h2>
+          <ScrollRevealHeading
+            as="h2"
+            text="Direktori Usaha Lokal Setiap Desa di Kecamatan Cisaga, Kabupaten Ciamis, Jawa Barat"
+            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2"
+          />
           <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
             Pilih salah satu dari {villages.length} desa di Kecamatan Cisaga untuk melihat potensi
             unggulan, daftar pelaku UMKM Reguler (Free) dan Premium yang terhubung di CISAGA HUB,

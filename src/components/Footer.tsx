@@ -14,13 +14,22 @@ export function Footer({ onNavigatePublic, onOpenAdmin }: FooterProps) {
             <div className="mb-2">
               <BrandLogo size="md" />
             </div>
-            <p className="text-xs font-semibold text-[#C2410C] mb-1.5">
-              Digital UMKM Ecosystem · Dukung UMKM Cisaga, Go Digital Bersama.
+            <p className="text-xs font-semibold text-[#C2410C] mb-1">
+              CISAGA HUB · Platform Digital UMKM Kecamatan Cisaga.
             </p>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-[44ch]">
               Pusat penghubung potensi dan pelaku UMKM Kecamatan Cisaga melalui pemanfaatan
               teknologi digital untuk memperluas pasar produk unggulan daerah.
             </p>
+            <div className="pt-3 mt-3 border-t border-[#E2E8F0]">
+              <p className="text-[11px] font-medium text-[#64748B]">Developed &amp; Managed by:</p>
+              <p className="font-display text-xs sm:text-sm font-bold text-[#0F2744] mt-0.5">
+                HERIADI DIGITAL CREATIVE
+              </p>
+              <p className="text-xs text-[#475569] italic mt-0.5">
+                Creative Ideas, Digital Solutions.
+              </p>
+            </div>
           </div>
 
           <div className="md:col-span-3">
@@ -76,6 +85,18 @@ export function Footer({ onNavigatePublic, onOpenAdmin }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="#jelajah-cisaga"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePublic('#jelajah-cisaga');
+                  }}
+                  className="hover:text-[#0F2744] transition-colors"
+                >
+                  Jelajah Cisaga
+                </a>
+              </li>
+              <li>
+                <a
                   href="#testimoni"
                   onClick={(e) => {
                     e.preventDefault();
@@ -96,6 +117,18 @@ export function Footer({ onNavigatePublic, onOpenAdmin }: FooterProps) {
                   className="hover:text-[#0F2744] transition-colors"
                 >
                   Daftarkan UMKM
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#layanan-website"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePublic('#layanan-website');
+                  }}
+                  className="hover:text-[#0F2744] transition-colors"
+                >
+                  Layanan Website (Heriadi Digital Creative)
                 </a>
               </li>
               <li>

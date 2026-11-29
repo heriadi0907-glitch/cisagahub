@@ -4,6 +4,7 @@ import {
   BarChart3,
   Check,
   CheckCheck,
+  Compass,
   Edit3,
   Eye,
   Inbox,
@@ -42,10 +43,17 @@ import {
   validateAdminSocialLinks,
   validateAdminUmkmForm,
 } from '../utils/umkmLogic';
+import { AdminJelajahCisagaTab } from './AdminJelajahCisagaTab';
 import { AdminTestimonialsTab } from './AdminTestimonialsTab';
 import { AdminUmkmForm } from './AdminUmkmForm';
 import { ProductImage } from './ProductImage';
 import { UmkmRegistrationTrendChart } from './UmkmRegistrationTrendChart';
+import type {
+  TourismDestination,
+  TourismDestinationFormData,
+  TourismStatus,
+  TourismSyncLog,
+} from '../types/tourism';
 
 interface AdminPanelViewProps {
   adminUsername: string;
@@ -66,10 +74,17 @@ interface AdminPanelViewProps {
   onCreateTestimonial: (data: CustomerTestimonialFormData) => Promise<void>;
   onToggleTestimonialPublish: (id: string) => Promise<void>;
   onDeleteTestimonial: (id: string) => Promise<void>;
+  tourismDestinations: TourismDestination[];
+  tourismSyncLogs: TourismSyncLog[];
+  onCreateTourism: (data: TourismDestinationFormData) => Promise<void>;
+  onUpdateTourism: (id: string, data: TourismDestinationFormData) => Promise<void>;
+  onChangeTourismStatus: (id: string, nextStatus: TourismStatus) => Promise<void>;
+  onDeleteTourism: (id: string) => Promise<void>;
+  onSyncGooglePlaces: () => Promise<void>;
   onLogout: () => Promise<void>;
 }
 
-type AdminWorkspaceTab = 'umkm' | 'messages' | 'testimonials';
+type AdminWorkspaceTab = 'umkm' | 'messages' | 'testimonials' | 'tourism';
 
 const createEmptyForm = (): AdminUmkmFormData => ({
   businessName: '',
@@ -120,6 +135,13 @@ export function AdminPanelView({
   onCreateTestimonial,
   onToggleTestimonialPublish,
   onDeleteTestimonial,
+  tourismDestinations,
+  tourismSyncLogs,
+  onCreateTourism,
+  onUpdateTourism,
+  onChangeTourismStatus,
+  onDeleteTourism,
+  onSyncGooglePlaces,
   onLogout,
 }: AdminPanelViewProps) {
   const [workspaceTab, setWorkspaceTab] = useState<AdminWorkspaceTab>('umkm');
@@ -503,9 +525,36 @@ export function AdminPanelView({
           <MessageSquareQuote className="w-4 h-4" aria-hidden="true" />
           <span>Testimoni ({testimonials.length})</span>
         </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-testid="admin-tab-tourism"
+          aria-selected={workspaceTab === 'tourism'}
+          onClick={() => setWorkspaceTab('tourism')}
+          className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+            workspaceTab === 'tourism'
+              ? 'bg-[#0F2744] text-white shadow-xs'
+              : 'text-[#475569] hover:text-[#0F2744]'
+          }`}
+        >
+          <Compass className="w-4 h-4" aria-hidden="true" />
+          <span>Jelajah Cisaga ({tourismDestinations.length})</span>
+        </button>
       </div>
 
-      {workspaceTab === 'testimonials' ? (
+      {workspaceTab === 'tourism' ? (
+        <AdminJelajahCisagaTab
+          destinations={tourismDestinations}
+          syncLogs={tourismSyncLogs}
+          onCreateDestination={onCreateTourism}
+          onUpdateDestination={onUpdateTourism}
+          onChangeStatus={onChangeTourismStatus}
+          onDeleteDestination={onDeleteTourism}
+          onUploadImage={onUploadImage}
+          onSyncGooglePlaces={onSyncGooglePlaces}
+        />
+      ) : workspaceTab === 'testimonials' ? (
         <AdminTestimonialsTab
           listings={listings}
           testimonials={testimonials}

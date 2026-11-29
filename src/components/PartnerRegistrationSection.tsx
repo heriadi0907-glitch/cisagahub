@@ -7,6 +7,7 @@ import type {
   VillageInfo,
 } from '../types/umkm';
 import { validateFreeRegistrationForm } from '../utils/umkmLogic';
+import { ScrollRevealHeading } from './ScrollRevealHeading';
 
 interface PartnerRegistrationSectionProps {
   villages: VillageInfo[];
@@ -83,9 +84,11 @@ export function PartnerRegistrationSection({
             <p className="text-xs font-semibold text-[#C2410C] mb-1">
               Daftarkan UMKM · Ekosistem CISAGA HUB
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2.5">
-              Daftar Gratis atau Tampil Paling Atas di Paket Premium
-            </h2>
+            <ScrollRevealHeading
+              as="h2"
+              text="Daftar Gratis atau Tampil Paling Atas di Paket Premium"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2.5"
+            />
             <p className="text-sm text-[#475569] leading-relaxed mb-4">
               Setiap pelaku UMKM di Kecamatan Cisaga dapat bergabung tanpa biaya (Reguler). Untuk
               promosi maksimal di halaman utama, usaha terkurasi dapat mengaktifkan status

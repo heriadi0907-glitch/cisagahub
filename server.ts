@@ -10,6 +10,16 @@ import {
 } from './server/authUtils.ts';
 import { createServerStore, StoreHttpError } from './server/store.ts';
 import { resolveSafeUploadFilePath, saveValidatedImageUpload } from './server/uploadUtils.ts';
+import { verifyFirebaseAdminIdToken } from './server/firebaseTokenAuth.ts';
+import {
+  fetchPlacePhotosMetadata,
+  isClientGoogleMapConfigured,
+  isGooglePlacesApiConfigured,
+  isValidPlaceIdParam,
+  proxyPlacePhoto,
+  syncCisagaTourismFromGooglePlaces,
+  type SyncExistingTourismRef,
+} from './server/placesCisagaService.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR =
@@ -157,6 +167,39 @@ function requireDeveloperAuth(req: Request, res: Response, next: NextFunction): 
   }
 
   next();
+}
+
+async function requireTourismAdminAuth(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  const token = extractBearerToken(req.headers.authorization);
+  if (!token) {
+    res.status(401).json({ error: 'Autentikasi admin diperlukan untuk sinkronisasi wisata.' });
+    return;
+  }
+
+  if (!revokedTokens.has(token)) {
+    const { username } = getEnvCredentials();
+    const expectedUsername = (username ?? '').trim() || 'admin';
+    if (verifySessionToken(token, SESSION_SECRET, expectedUsername)) {
+      next();
+      return;
+    }
+  }
+
+  try {
+    const firebaseClaims = await verifyFirebaseAdminIdToken(token);
+    if (firebaseClaims) {
+      next();
+      return;
+    }
+  } catch {
+    // Fall through to 401 below
+  }
+
+  res.status(401).json({ error: 'Token admin tidak valid atau sudah berakhir.' });
 }
 
 function handleApiError(err: unknown, res: Response): void {
@@ -457,6 +500,77 @@ async function startServer() {
   app.patch('/api/admin/messages/:id/status', requireDeveloperAuth, handleAdminUpdateContactStatus);
   app.delete('/api/admin/contacts/:id', requireDeveloperAuth, handleAdminDeleteContact);
   app.delete('/api/admin/messages/:id', requireDeveloperAuth, handleAdminDeleteContact);
+
+  // Jelajah Cisaga — Google Places API (New) configuration, live photo proxy & admin sync
+  app.get('/api/tourism/config', (_req, res) => {
+    res.json({
+      placesApiConfigured: isGooglePlacesApiConfigured(),
+      clientMapConfigured: isClientGoogleMapConfigured(),
+    });
+  });
+
+  app.get('/api/places/photo', async (req, res) => {
+    const photoName = typeof req.query.name === 'string' ? req.query.name.trim() : '';
+    const maxWidthPx = Number(req.query.maxWidthPx) || 900;
+    try {
+      const result = await proxyPlacePhoto(photoName, maxWidthPx);
+      if (!result.ok || !result.buffer) {
+        res.status(result.status).json({ error: 'Foto lokasi tidak tersedia.' });
+        return;
+      }
+      res.setHeader('Content-Type', result.contentType || 'image/jpeg');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-store');
+      res.send(result.buffer);
+    } catch {
+      res.status(502).json({ error: 'Gagal memuat foto dari Google Places.' });
+    }
+  });
+
+  app.get('/api/places/:placeId/photos', async (req, res) => {
+    const placeId = req.params.placeId?.trim() || '';
+    if (!isValidPlaceIdParam(placeId)) {
+      res.status(400).json({ error: 'Place ID tidak valid.' });
+      return;
+    }
+    try {
+      const payload = await fetchPlacePhotosMetadata(placeId);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(payload);
+    } catch {
+      res.status(502).json({ error: 'Gagal mengambil metadata foto Google Places.' });
+    }
+  });
+
+  app.post('/api/admin/tourism/sync', requireTourismAdminAuth, async (req, res) => {
+    try {
+      const rawExisting = Array.isArray(req.body?.existingItems)
+        ? (req.body.existingItems as unknown[])
+        : [];
+      const existingItems: SyncExistingTourismRef[] = rawExisting
+        .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+        .slice(0, 500)
+        .map((item) => ({
+          id: typeof item.id === 'string' ? item.id.slice(0, 80) : '',
+          placeId: typeof item.placeId === 'string' ? item.placeId.slice(0, 180) : undefined,
+          operationalStatus:
+            typeof item.operationalStatus === 'string'
+              ? item.operationalStatus.slice(0, 40)
+              : undefined,
+        }))
+        .filter((item) => item.id.length >= 2);
+
+      const syncResult = await syncCisagaTourismFromGooglePlaces(existingItems);
+      res.json(syncResult);
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Terjadi kesalahan saat sinkronisasi Google Maps Places.',
+      });
+    }
+  });
 
   // Never fall through to SPA HTML on unknown /api/* endpoints
   app.all('/api/*', (_req, res) => {
