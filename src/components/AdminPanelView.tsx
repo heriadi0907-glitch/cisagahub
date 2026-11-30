@@ -34,7 +34,7 @@ import {
   buildWhatsAppUrl,
   filterAdminListings,
   formatContactDate,
-  formatRupiah,
+  formatUmkmPriceDisplay,
   getAdminPortalSummary,
   getContactStatusLabel,
   getListingAllImages,
@@ -102,15 +102,15 @@ const createEmptyForm = (): AdminUmkmFormData => ({
   },
   tier: 'reguler',
   status: 'Aktif',
-  price: '25000',
-  unitLabel: 'Kemasan 250g',
+  price: '',
+  unitLabel: 'Kemasan Standar',
   shortDescription: '',
   image: '',
   galleryImages: [],
   variants: [
     {
       label: 'Paket / Menu Utama',
-      price: '25000',
+      price: '',
       availabilityNote: 'Tersedia Harian',
     },
   ],
@@ -272,7 +272,7 @@ export function AdminPanelView({
       },
       tier: item.tier,
       status: item.status,
-      price: String(item.price),
+      price: item.price > 0 ? String(item.price) : '',
       unitLabel: item.unitLabel,
       shortDescription: item.shortDescription,
       image: item.image,
@@ -282,14 +282,14 @@ export function AdminPanelView({
           ? item.variants.map((v) => ({
               id: v.id,
               label: v.label,
-              price: String(v.price),
+              price: v.price > 0 ? String(v.price) : '',
               availabilityNote: v.availabilityNote,
               image: v.image,
             }))
           : [
               {
                 label: item.unitLabel || 'Kemasan Standar',
-                price: String(item.price),
+                price: item.price > 0 ? String(item.price) : '',
                 availabilityNote: 'Tersedia',
               },
             ],
@@ -1202,7 +1202,7 @@ export function AdminPanelView({
                           </td>
 
                           <td className="py-2.5 px-3.5 text-right font-mono tabular-nums font-medium text-[#0F2744] whitespace-nowrap">
-                            {formatRupiah(item.price)}
+                            {formatUmkmPriceDisplay(item.price)}
                           </td>
 
                           <td className="py-2.5 px-3.5 whitespace-nowrap">

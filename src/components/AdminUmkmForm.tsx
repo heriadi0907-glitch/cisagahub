@@ -326,7 +326,7 @@ export function AdminUmkmForm({
           ...currentVariants,
           {
             label: '',
-            price: prev.price || '20000',
+            price: '',
             availabilityNote: 'Tersedia',
           },
         ],
@@ -591,11 +591,12 @@ export function AdminUmkmForm({
                 htmlFor="admin-price"
                 className="block text-xs font-semibold text-[#0F2744] mb-1"
               >
-                Harga Mulai (Rp) *
+                Harga Mulai (Rp)
               </label>
               <input
                 id="admin-price"
                 type="number"
+                min="0"
                 step="any"
                 value={form.price}
                 onChange={(e) => {
@@ -610,6 +611,7 @@ export function AdminUmkmForm({
                   }));
                   if (errors.price) onClearError('price');
                 }}
+                placeholder="Opsional"
                 className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none focus:bg-white focus:border-[#0F2744]"
               />
               {errors.price && <p className="text-xs text-[#B91C1C] mt-1">{errors.price}</p>}
@@ -1171,9 +1173,14 @@ export function AdminUmkmForm({
               {/* 4. Daftar Menu / Produk / Layanan */}
               <div data-testid="admin-menu-editor" className="pt-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F2744]">
-                    Daftar Menu / Layanan &amp; Produk ({(form.variants ?? []).length})
-                  </span>
+                  <div>
+                    <span className="text-xs font-semibold text-[#0F2744]">
+                      Daftar Menu / Layanan &amp; Produk ({(form.variants ?? []).length})
+                    </span>
+                    <p className="text-[11px] text-[#64748B]">
+                      Harga bersifat opsional — kosongkan jika belum ditentukan atau menyesuaikan jenis layanan, usaha tetap bisa disimpan dan tayang.
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={handleAddVariantRow}
@@ -1219,14 +1226,16 @@ export function AdminUmkmForm({
                           htmlFor={`admin-variant-price-${idx}`}
                           className="block text-[11px] font-medium text-[#475569] mb-1"
                         >
-                          Harga (Rp)
+                          Harga (Rp) · Opsional
                         </label>
                         <input
                           id={`admin-variant-price-${idx}`}
                           type="number"
+                          min="0"
                           step="any"
                           value={item.price}
                           onChange={(e) => handleUpdateVariantField(idx, 'price', e.target.value)}
+                          placeholder="Opsional"
                           className="w-full px-2.5 py-1.5 text-xs sm:text-sm font-mono tabular-nums bg-[#F8FAFC] border border-[#E2E8F0] rounded-md focus:outline-none focus:bg-white focus:border-[#0F2744]"
                         />
                       </div>

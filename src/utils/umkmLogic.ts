@@ -23,9 +23,37 @@ export function formatRupiah(amount: number): string {
   return `Rp${rounded.toLocaleString('id-ID')}`;
 }
 
+export function formatUmkmPriceDisplay(amount: number, emptyLabel = 'Menyesuaikan'): string {
+  const rounded = Math.round(amount);
+  if (!Number.isFinite(rounded) || rounded <= 0) {
+    return emptyLabel;
+  }
+  return formatRupiah(rounded);
+}
+
+export function parseOptionalNonNegativePrice(raw: unknown): {
+  value: number;
+  isValid: boolean;
+  isEmpty: boolean;
+} {
+  const trimmed = String(raw ?? '').trim();
+  if (trimmed === '') {
+    return { value: 0, isValid: true, isEmpty: true };
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    return { value: 0, isValid: false, isEmpty: false };
+  }
+  return { value: Math.round(parsed), isValid: true, isEmpty: false };
+}
+
 export function getStartingPrice(listing: UmkmListing): number {
   if (listing.variants.length === 0) return listing.price;
-  return Math.min(...listing.variants.map((v) => v.price));
+  const positivePrices = listing.variants.map((v) => v.price).filter((p) => p > 0);
+  if (positivePrices.length > 0) {
+    return Math.min(...positivePrices);
+  }
+  return listing.price > 0 ? listing.price : 0;
 }
 
 export function isSafeUmkmImagePath(url: string): boolean {
@@ -503,13 +531,25 @@ export function validateFreeRegistrationForm(
   if (form.signatureProduct.trim().length < 4) {
     errors.signatureProduct = 'Sebutkan minimal satu produk unggulan usaha Anda.';
   }
-  const rawPrice = String(form.estimatedPrice ?? '').trim();
-  const parsedPrice = Number(rawPrice);
-  if (rawPrice === '' || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+  const parsedPrice = parseOptionalNonNegativePrice(form.estimatedPrice);
+  if (!parsedPrice.isValid) {
     errors.estimatedPrice = 'Masukkan kisaran harga berupa angka yang valid.';
   }
 
   return errors;
+}
+
+function isBlankVariantRow(item: {
+  label?: string;
+  price?: string;
+  availabilityNote?: string;
+  image?: string;
+}): boolean {
+  const label = String(item.label ?? '').trim();
+  const rawPrice = String(item.price ?? '').trim();
+  const note = String(item.availabilityNote ?? '').trim();
+  const image = String(item.image ?? '').trim();
+  return label === '' && rawPrice === '' && (note === '' || note === 'Tersedia') && image === '';
 }
 
 export function validateAdminUmkmForm(
@@ -532,9 +572,8 @@ export function validateAdminUmkmForm(
   if (!isValidIndonesianPhone(form.whatsapp)) {
     errors.whatsapp = 'Masukkan nomor WhatsApp aktif (contoh: 081234567890).';
   }
-  const rawPrice = String(form.price ?? '').trim();
-  const parsedPrice = Number(rawPrice);
-  if (rawPrice === '' || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+  const parsedPrimaryPrice = parseOptionalNonNegativePrice(form.price);
+  if (!parsedPrimaryPrice.isValid) {
     errors.price = 'Masukkan harga berupa angka yang valid.';
   }
   if (form.shortDescription.trim().length < 10) {
@@ -555,13 +594,15 @@ export function validateAdminUmkmForm(
 
   if (form.variants && form.variants.length > 0) {
     for (const item of form.variants) {
+      if (isBlankVariantRow(item)) {
+        continue;
+      }
       if (item.label.trim().length < 2) {
         errors.variants = 'Setiap nama menu atau layanan minimal 2 karakter.';
         break;
       }
-      const rawItemPrice = String(item.price ?? '').trim();
-      const itemPrice = Number(rawItemPrice);
-      if (rawItemPrice === '' || !Number.isFinite(itemPrice) || itemPrice < 0) {
+      const parsedItemPrice = parseOptionalNonNegativePrice(item.price);
+      if (!parsedItemPrice.isValid) {
         errors.variants = 'Setiap harga menu atau layanan harus berupa angka yang valid.';
         break;
       }
@@ -588,7 +629,8 @@ function getDefaultImageForCategory(category: BusinessCategory): string {
 
 export function createFreeListingEntry(form: FreeRegistrationFormData): UmkmListing {
   const id = `umkm-free-${Date.now()}`;
-  const price = Math.round(Number(form.estimatedPrice));
+  const parsedPrice = parseOptionalNonNegativePrice(form.estimatedPrice);
+  const price = parsedPrice.isValid ? parsedPrice.value : 0;
   const productName = form.signatureProduct.trim();
   return {
     id,
@@ -623,18 +665,21 @@ function buildNormalizedVariantsFromForm(
   fallbackPrice: number,
   fallbackUnitLabel: string
 ) {
-  if (form.variants && form.variants.length > 0) {
-    return form.variants.map((item, idx) => {
-      const rawItemPrice = String(item.price ?? '').trim();
-      const parsedItemPrice = Math.round(Number(rawItemPrice));
+  const filledRows = (form.variants ?? []).filter(
+    (item) => !isBlankVariantRow(item) && item.label.trim().length >= 2
+  );
+  if (filledRows.length > 0) {
+    return filledRows.map((item, idx) => {
+      const parsedItemPrice = parseOptionalNonNegativePrice(item.price);
       const safeImage = item.image && isSafeUmkmImagePath(item.image) ? item.image.trim() : undefined;
       return {
         id: item.id && item.id.trim().length > 0 ? item.id.trim() : `${baseId}-v${idx + 1}`,
         label: item.label.trim(),
-        price:
-          rawItemPrice !== '' && Number.isFinite(parsedItemPrice) && parsedItemPrice >= 0
-            ? parsedItemPrice
-            : fallbackPrice,
+        price: parsedItemPrice.isEmpty
+          ? 0
+          : parsedItemPrice.isValid
+            ? parsedItemPrice.value
+            : 0,
         availabilityNote: item.availabilityNote.trim() || 'Tersedia',
         ...(safeImage ? { image: safeImage } : {}),
       };
@@ -649,6 +694,20 @@ function buildNormalizedVariantsFromForm(
       availabilityNote: form.tier === 'premium' ? 'Mitra Premium' : 'Siap Dipromosikan',
     },
   ];
+}
+
+function resolveListingSummaryPrice(
+  primaryParsed: ReturnType<typeof parseOptionalNonNegativePrice>,
+  variants: Array<{ price: number }>
+): number {
+  const positiveVariantPrices = variants.map((v) => v.price).filter((p) => p > 0);
+  if (!primaryParsed.isEmpty && primaryParsed.isValid) {
+    if (variants[0] && variants[0].price > 0) {
+      return variants[0].price;
+    }
+    return primaryParsed.value;
+  }
+  return positiveVariantPrices.length > 0 ? Math.min(...positiveVariantPrices) : 0;
 }
 
 function normalizeGalleryImages(galleryImages: string[] | undefined, primaryImage: string): string[] {
@@ -667,7 +726,8 @@ function normalizeGalleryImages(galleryImages: string[] | undefined, primaryImag
 
 export function createAdminListingEntry(form: AdminUmkmFormData): UmkmListing {
   const id = `umkm-adm-${Date.now()}`;
-  const price = Math.round(Number(form.price));
+  const primaryParsed = parseOptionalNonNegativePrice(form.price);
+  const price = primaryParsed.isValid ? primaryParsed.value : 0;
   const unitLabel = form.unitLabel.trim() || 'Kemasan Standar';
   const shortDesc = form.shortDescription.trim();
   const primaryImage =
@@ -693,7 +753,7 @@ export function createAdminListingEntry(form: AdminUmkmFormData): UmkmListing {
     ...(Object.keys(socialLinks).length > 0 ? { socialLinks } : {}),
     tier: form.tier,
     status: form.status,
-    price: variants[0]?.price ?? price,
+    price: resolveListingSummaryPrice(primaryParsed, variants),
     unitLabel: variants[0]?.label ?? unitLabel,
     shortDescription: shortDesc,
     fullDescription: `${shortDesc} Dikelola oleh ${form.businessName.trim()} (${form.ownerName.trim()}) di ${form.village}, Kecamatan Cisaga.`,
@@ -708,7 +768,8 @@ export function updateAdminListingEntry(
   existing: UmkmListing,
   form: AdminUmkmFormData
 ): UmkmListing {
-  const price = Math.round(Number(form.price));
+  const primaryParsed = parseOptionalNonNegativePrice(form.price);
+  const price = primaryParsed.isValid ? primaryParsed.value : 0;
   const unitLabel = form.unitLabel.trim() || existing.unitLabel;
   const shortDesc = form.shortDescription.trim();
   const primaryImage =
@@ -739,7 +800,7 @@ export function updateAdminListingEntry(
     socialLinks,
     tier: form.tier,
     status: form.status,
-    price: variants[0]?.price ?? price,
+    price: resolveListingSummaryPrice(primaryParsed, variants),
     unitLabel: variants[0]?.label ?? unitLabel,
     shortDescription: shortDesc,
     fullDescription: `${shortDesc} Dikelola oleh ${form.businessName.trim()} (${form.ownerName.trim()}) di ${form.village}, Kecamatan Cisaga.`,

@@ -4,7 +4,7 @@ import type { SavedPromoItem, SocialPlatform, UmkmListing } from '../types/umkm'
 import {
   buildUmkmAutoChatMessage,
   buildWhatsAppUrl,
-  formatRupiah,
+  formatUmkmPriceDisplay,
   getListingAllImages,
   hasAnySocialLinks,
   isListingSaved,
@@ -161,7 +161,7 @@ export function ProductModal({
 
             <div className="flex items-baseline justify-between gap-3 mb-4">
               <p className="font-mono tabular-nums text-xl font-semibold text-[#0F2744]">
-                {formatRupiah(activePrice)}
+                {formatUmkmPriceDisplay(activePrice, 'Harga Menyesuaikan')}
               </p>
               <p className="text-xs font-semibold text-[#047857]">
                 {activeVariant?.availabilityNote ?? 'Siap Dipromosikan'}
@@ -246,7 +246,7 @@ export function ProductModal({
                           </div>
                         </div>
                         <span className="font-mono tabular-nums text-xs font-semibold text-[#0F2744] shrink-0">
-                          {formatRupiah(variant.price)}
+                          {formatUmkmPriceDisplay(variant.price)}
                         </span>
                       </button>
                     );

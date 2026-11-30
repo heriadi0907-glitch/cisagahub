@@ -18,11 +18,13 @@ import {
   filterAdminListings,
   filterAndSortListings,
   formatRupiah,
+  formatUmkmPriceDisplay,
   getAdminPortalSummary,
   getCatalogInstantSuggestions,
   getListingAllImages,
   getMonthlyUmkmRegistrationTrend,
   getPremiumTopListings,
+  getStartingPrice,
   getTestimonialStats,
   hasAnySocialLinks,
   isAuthorizedAdminEmail,
@@ -30,6 +32,7 @@ import {
   isSafeUmkmImagePath,
   loadAdminPhotoOptions,
   normalizeSocialMediaLink,
+  parseOptionalNonNegativePrice,
   saveAdminPhotoOptions,
   splitTextByHighlight,
   toggleListingTier,
@@ -207,11 +210,34 @@ test('admin and free registration forms validate inputs and create proper tier e
   assert.ok(invalidAdmin.businessName);
   assert.ok(invalidAdmin.village);
   assert.ok(invalidAdmin.whatsapp);
-  assert.ok(invalidAdmin.price);
+  assert.equal(invalidAdmin.price, undefined);
   assert.ok(invalidAdmin.shortDescription);
 
-  // Prices below Rp1.000 (e.g. 0, 500) and large values (e.g. 500000000) are valid without min/max caps
-  for (const freePrice of ['0', '500', '500000000']) {
+  const invalidNonNumericPrice = validateAdminUmkmForm({
+    businessName: 'Opak Ketan Cisaga',
+    ownerName: 'H. Rahmat',
+    productName: 'Opak Bakar Khas Cisaga',
+    category: 'Kuliner',
+    village: 'Desa Cisaga',
+    whatsapp: '081322445566',
+    tier: 'premium',
+    status: 'Aktif',
+    price: '-100',
+    unitLabel: 'Bungkus 250g',
+    shortDescription: 'Opak ketan gurih dibakar di atas bara arang kelapa tradisional.',
+    image: '',
+    variants: [
+      { label: 'Kemasan Mini', price: 'abc', availabilityNote: 'Tersedia' },
+    ],
+  });
+  assert.ok(invalidNonNumericPrice.price);
+  assert.equal(
+    invalidNonNumericPrice.variants,
+    'Setiap harga menu atau layanan harus berupa angka yang valid.'
+  );
+
+  // Prices below Rp1.000 (e.g. 0, 500), empty (''), and large values (e.g. 500000000) are valid without min/max caps
+  for (const freePrice of ['', '0', '500', '500000000']) {
     const validAdminPrice = validateAdminUmkmForm({
       businessName: 'Opak Ketan Cisaga',
       ownerName: 'H. Rahmat',
@@ -229,6 +255,11 @@ test('admin and free registration forms validate inputs and create proper tier e
         {
           label: 'Kemasan Mini',
           price: freePrice,
+          availabilityNote: 'Tersedia',
+        },
+        {
+          label: '',
+          price: '',
           availabilityNote: 'Tersedia',
         },
       ],
@@ -291,7 +322,7 @@ test('admin and free registration forms validate inputs and create proper tier e
   assert.ok(invalidFree.businessName);
   assert.ok(invalidFree.estimatedPrice);
 
-  for (const freeEstimate of ['0', '100', '500', '350000000']) {
+  for (const freeEstimate of ['', '0', '100', '500', '350000000']) {
     const validFree = validateFreeRegistrationForm({
       businessName: 'Kerupuk Melarat Cisaga',
       ownerName: 'Ibu Nani',
@@ -316,6 +347,18 @@ test('admin and free registration forms validate inputs and create proper tier e
   assert.equal(createdFree.tier, 'reguler');
   assert.equal(createdFree.status, 'Menunggu Verifikasi');
   assert.equal(createdFree.price, 500);
+
+  const createdFreeNoPrice = createFreeListingEntry({
+    businessName: 'Bengkel Las Cisaga',
+    ownerName: 'Pak Asep',
+    village: 'Desa Cisaga',
+    category: 'Kerajinan',
+    whatsapp: '085211334456',
+    signatureProduct: 'Pembuatan Pagar & Kanopi Custom',
+    estimatedPrice: '',
+  });
+  assert.equal(createdFreeNoPrice.price, 0);
+  assert.equal(createdFreeNoPrice.variants[0].price, 0);
 });
 
 test('admin menu/service items and uploaded gallery photos are preserved and searchable', () => {
@@ -1022,4 +1065,64 @@ test('admin photo options default to empty and support add, edit, delete, persis
   });
   assert.ok(invalidImageForm.image);
 });
+
+test('partial or empty menu/service prices stay valid and publishable without blocking save', () => {
+  assert.deepEqual(parseOptionalNonNegativePrice(''), {
+    value: 0,
+    isValid: true,
+    isEmpty: true,
+  });
+  assert.deepEqual(parseOptionalNonNegativePrice('-5'), {
+    value: 0,
+    isValid: false,
+    isEmpty: false,
+  });
+  assert.deepEqual(parseOptionalNonNegativePrice('45000'), {
+    value: 45000,
+    isValid: true,
+    isEmpty: false,
+  });
+
+  const partialForm = {
+    businessName: 'Jasa Jahit & Konveksi Cisaga',
+    ownerName: 'Teh Rina',
+    productName: 'Jahit Pakaian & Seragam Custom',
+    category: 'Busana' as const,
+    village: 'Desa Cisaga',
+    whatsapp: '081234567890',
+    tier: 'reguler' as const,
+    status: 'Aktif' as const,
+    price: '',
+    unitLabel: 'Layanan Jahit',
+    shortDescription: 'Menerima jasa jahit satuan, permak, dan seragam dengan harga menyesuaikan.',
+    image: '',
+    variants: [
+      { label: 'Permak Celana', price: '15000', availabilityNote: 'Ready Harian' },
+      { label: 'Jahit Kebaya Custom', price: '', availabilityNote: 'Konsultasi WA' },
+      { label: '', price: '', availabilityNote: 'Tersedia' },
+    ],
+  };
+
+  assert.deepEqual(validateAdminUmkmForm(partialForm), {});
+
+  const created = createAdminListingEntry(partialForm);
+  assert.equal(created.status, 'Aktif');
+  assert.equal(created.variants.length, 2);
+  assert.equal(created.variants[0].price, 15000);
+  assert.equal(created.variants[1].price, 0);
+  assert.equal(created.price, 15000);
+  assert.equal(getStartingPrice(created), 15000);
+
+  const allUnpriced = createAdminListingEntry({
+    ...partialForm,
+    variants: [{ label: 'Konsultasi Desain Custom', price: '', availabilityNote: 'Sesuai pesanan' }],
+  });
+  assert.equal(allUnpriced.status, 'Aktif');
+  assert.equal(allUnpriced.price, 0);
+  assert.equal(allUnpriced.variants[0].price, 0);
+  assert.equal(getStartingPrice(allUnpriced), 0);
+  assert.equal(formatUmkmPriceDisplay(0), 'Menyesuaikan');
+  assert.equal(formatUmkmPriceDisplay(15000), 'Rp15.000');
+});
+
 

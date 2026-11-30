@@ -41,6 +41,7 @@ import type {
 import {
   isAuthorizedAdminEmail,
   isSafeUmkmImagePath,
+  parseOptionalNonNegativePrice,
   validateAdminSocialLinks,
   validateContactMessageForm,
   validateTestimonialForm,
@@ -431,8 +432,7 @@ export async function createFreeRegistrationInFirestore(
   const whatsappDigits =
     typeof raw.whatsapp === 'string' ? raw.whatsapp.replace(/[^0-9]/g, '').slice(0, 15) : '';
   const signatureProduct = sanitizeClientText(raw.signatureProduct, false).slice(0, 120);
-  const rawEstimatedPrice = String(raw.estimatedPrice ?? '').trim();
-  const parsedPrice = Math.round(Number(rawEstimatedPrice));
+  const parsedEstimatedPrice = parseOptionalNonNegativePrice(raw.estimatedPrice);
 
   if (businessName.length < 3 || ownerName.length < 3) {
     throw new Error('Nama usaha dan nama pemilik minimal 3 karakter.');
@@ -453,10 +453,11 @@ export async function createFreeRegistrationInFirestore(
   if (signatureProduct.length < 4) {
     throw new Error('Produk unggulan minimal 4 karakter.');
   }
-  if (rawEstimatedPrice === '' || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+  if (!parsedEstimatedPrice.isValid) {
     throw new Error('Masukkan kisaran harga berupa angka yang valid.');
   }
 
+  const resolvedPrice = parsedEstimatedPrice.value;
   const id = `umkm-free-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
   const createdAt = new Date().toISOString().slice(0, 10);
   const listing: UmkmListing = {
@@ -469,7 +470,7 @@ export async function createFreeRegistrationInFirestore(
     whatsapp: whatsappDigits,
     tier: 'reguler',
     status: 'Menunggu Verifikasi',
-    price: parsedPrice,
+    price: resolvedPrice,
     unitLabel: 'Kemasan Standar',
     shortDescription: `Produk lokal ${village} dari ${businessName} kategori ${category}.`.slice(
       0,
@@ -486,7 +487,7 @@ export async function createFreeRegistrationInFirestore(
       {
         id: `${id}-std`,
         label: 'Kemasan Standar',
-        price: parsedPrice,
+        price: resolvedPrice,
         availabilityNote: 'Terdaftar Gratis',
       },
     ],
@@ -514,8 +515,7 @@ function buildValidatedAdminListingFields(raw: AdminUmkmFormData, baseId: string
   const status = VALID_STATUSES.has(raw.status) ? raw.status : null;
   const whatsappDigits =
     typeof raw.whatsapp === 'string' ? raw.whatsapp.replace(/[^0-9]/g, '').slice(0, 15) : '';
-  const rawPrice = String(raw.price ?? '').trim();
-  const parsedPrice = Math.round(Number(rawPrice));
+  const parsedPrimaryPrice = parseOptionalNonNegativePrice(raw.price);
   const unitLabel =
     sanitizeClientText(raw.unitLabel, false).slice(0, 80) || 'Kemasan Standar';
   const shortDescription = sanitizeClientText(raw.shortDescription, false).slice(0, 300);
@@ -536,7 +536,7 @@ function buildValidatedAdminListingFields(raw: AdminUmkmFormData, baseId: string
   ) {
     throw new Error('Masukkan nomor WhatsApp aktif yang valid.');
   }
-  if (rawPrice === '' || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+  if (!parsedPrimaryPrice.isValid) {
     throw new Error('Masukkan harga berupa angka yang valid.');
   }
   if (shortDescription.length < 10) {
@@ -557,40 +557,59 @@ function buildValidatedAdminListingFields(raw: AdminUmkmFormData, baseId: string
   const safeGallery = resolveSafeGalleryImages(raw.galleryImages, safeImage);
 
   const rawVariants = Array.isArray(raw.variants) ? raw.variants.slice(0, 25) : [];
+  const filledVariants: ProductVariant[] = [];
+  rawVariants.forEach((item, idx) => {
+    const label = sanitizeClientText(item?.label, false).slice(0, 80);
+    const rawItemPrice = String(item?.price ?? '').trim();
+    const rawNote = sanitizeClientText(item?.availabilityNote, false).slice(0, 60);
+    const safeVariantImage = resolveSafeOptionalImage(item?.image);
+    const isBlankRow =
+      label === '' &&
+      rawItemPrice === '' &&
+      (rawNote === '' || rawNote === 'Tersedia') &&
+      !safeVariantImage;
+    if (isBlankRow) {
+      return;
+    }
+    if (label.length < 2) {
+      throw new Error('Setiap nama menu atau layanan harus 2–80 karakter.');
+    }
+    const parsedItemPrice = parseOptionalNonNegativePrice(item?.price);
+    if (!parsedItemPrice.isValid) {
+      throw new Error('Setiap harga menu atau layanan harus berupa angka yang valid.');
+    }
+    filledVariants.push({
+      id:
+        typeof item?.id === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(item.id.trim())
+          ? item.id.trim()
+          : `${baseId}-v${idx + 1}`,
+      label,
+      price: parsedItemPrice.value,
+      availabilityNote: rawNote || 'Tersedia',
+      ...(safeVariantImage ? { image: safeVariantImage } : {}),
+    });
+  });
+
   const variants: ProductVariant[] =
-    rawVariants.length > 0
-      ? rawVariants.map((item, idx) => {
-          const label = sanitizeClientText(item?.label, false).slice(0, 80);
-          const rawItemPrice = String(item?.price ?? '').trim();
-          const itemPrice = Math.round(Number(rawItemPrice));
-          if (label.length < 2) {
-            throw new Error('Setiap nama menu atau layanan harus 2–80 karakter.');
-          }
-          if (rawItemPrice === '' || !Number.isFinite(itemPrice) || itemPrice < 0) {
-            throw new Error('Setiap harga menu atau layanan harus berupa angka yang valid.');
-          }
-          const availabilityNote =
-            sanitizeClientText(item?.availabilityNote, false).slice(0, 60) || 'Tersedia';
-          const safeVariantImage = resolveSafeOptionalImage(item?.image);
-          return {
-            id:
-              typeof item?.id === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(item.id.trim())
-                ? item.id.trim()
-                : `${baseId}-v${idx + 1}`,
-            label,
-            price: itemPrice,
-            availabilityNote,
-            ...(safeVariantImage ? { image: safeVariantImage } : {}),
-          };
-        })
+    filledVariants.length > 0
+      ? filledVariants
       : [
           {
             id: `${baseId}-v1`,
             label: unitLabel,
-            price: parsedPrice,
+            price: parsedPrimaryPrice.value,
             availabilityNote: tier === 'premium' ? 'Mitra Premium' : 'Siap Dipromosikan',
           },
         ];
+
+  const positiveVariantPrices = variants.map((v) => v.price).filter((p) => p > 0);
+  const resolvedSummaryPrice = !parsedPrimaryPrice.isEmpty
+    ? variants[0] && variants[0].price > 0
+      ? variants[0].price
+      : parsedPrimaryPrice.value
+    : positiveVariantPrices.length > 0
+      ? Math.min(...positiveVariantPrices)
+      : 0;
 
   const fields = {
     businessName,
@@ -603,7 +622,7 @@ function buildValidatedAdminListingFields(raw: AdminUmkmFormData, baseId: string
     socialLinks: socialValidation.links,
     tier,
     status,
-    price: variants[0]?.price ?? parsedPrice,
+    price: resolvedSummaryPrice,
     unitLabel: variants[0]?.label ?? unitLabel,
     shortDescription,
     fullDescription: `${shortDescription} Dikelola oleh ${businessName} (${ownerName}) di ${village}, Kecamatan Cisaga.`.slice(

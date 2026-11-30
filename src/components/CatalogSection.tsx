@@ -8,7 +8,7 @@ import type {
   UmkmTier,
 } from '../types/umkm';
 import {
-  formatRupiah,
+  formatUmkmPriceDisplay,
   getCatalogInstantSuggestions,
   getStartingPrice,
   isListingSaved,
@@ -375,7 +375,7 @@ export function CatalogSection({
                                         />
                                       </p>
                                       <span className="font-mono tabular-nums text-xs font-semibold text-[#0F2744] shrink-0">
-                                        {formatRupiah(startingPrice)}
+                                        {formatUmkmPriceDisplay(startingPrice)}
                                       </span>
                                     </div>
                                     <p className="text-[11px] text-[#475569] truncate">
@@ -462,7 +462,7 @@ export function CatalogSection({
                                       </span>
                                     </span>
                                     <span className="font-mono text-[11px] text-[#475569] shrink-0">
-                                      {formatRupiah(getStartingPrice(listing))}
+                                      {formatUmkmPriceDisplay(getStartingPrice(listing))}
                                     </span>
                                   </button>
                                 </li>
@@ -656,9 +656,11 @@ export function CatalogSection({
 
                     <div className="pt-2.5 border-t border-[#E2E8F0] space-y-2">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[11px] text-[#475569]">Mulai</span>
+                        <span className="text-[11px] text-[#475569]">
+                          {startingPrice > 0 ? 'Mulai' : 'Harga'}
+                        </span>
                         <span className="font-mono tabular-nums text-sm font-semibold text-[#0F2744]">
-                          {formatRupiah(startingPrice)}
+                          {formatUmkmPriceDisplay(startingPrice)}
                         </span>
                       </div>
 

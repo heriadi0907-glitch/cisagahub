@@ -3,7 +3,7 @@ import type { SavedPromoItem, UmkmListing } from '../types/umkm';
 import {
   buildUmkmAutoChatMessage,
   buildWhatsAppUrl,
-  formatRupiah,
+  formatUmkmPriceDisplay,
   getStartingPrice,
   isListingSaved,
 } from '../utils/umkmLogic';
@@ -104,9 +104,11 @@ export function PremiumTopSection({
 
                     <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-[11px] text-[#475569]">Kisaran mulai</p>
+                        <p className="text-[11px] text-[#475569]">
+                          {startingPrice > 0 ? 'Kisaran mulai' : 'Informasi harga'}
+                        </p>
                         <p className="font-mono tabular-nums text-[15px] font-semibold text-[#0F2744]">
-                          {formatRupiah(startingPrice)}
+                          {formatUmkmPriceDisplay(startingPrice)}
                         </p>
                       </div>
 

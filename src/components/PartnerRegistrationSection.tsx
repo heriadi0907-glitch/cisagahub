@@ -34,7 +34,7 @@ export function PartnerRegistrationSection({
     category: 'Kuliner',
     whatsapp: '',
     signatureProduct: '',
-    estimatedPrice: '20000',
+    estimatedPrice: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FreeRegistrationFormData, string>>>(
     {}
@@ -64,7 +64,7 @@ export function PartnerRegistrationSection({
         category: 'Kuliner',
         whatsapp: '',
         signatureProduct: '',
-        estimatedPrice: '20000',
+        estimatedPrice: '',
       });
     } catch (err) {
       setSubmitError(
@@ -337,11 +337,12 @@ export function PartnerRegistrationSection({
                     htmlFor="partner-price"
                     className="block text-xs font-semibold text-[#0F2744] mb-1.5"
                   >
-                    Kisaran Harga (Rp)
+                    Kisaran Harga (Rp) <span className="font-normal text-[#64748B]">(Opsional)</span>
                   </label>
                   <input
                     id="partner-price"
                     type="number"
+                    min="0"
                     step="any"
                     value={form.estimatedPrice}
                     onChange={(e) => {
@@ -350,7 +351,7 @@ export function PartnerRegistrationSection({
                         setErrors({ ...errors, estimatedPrice: undefined });
                       }
                     }}
-                    placeholder="20000"
+                    placeholder="Opsional"
                     className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
                   />
                   {errors.estimatedPrice && (

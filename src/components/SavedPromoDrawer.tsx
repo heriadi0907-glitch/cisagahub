@@ -4,7 +4,7 @@ import type { InquiryReceipt, PromoInquiryFormData, SavedPromoItem } from '../ty
 import {
   buildUmkmAutoChatMessage,
   buildWhatsAppUrl,
-  formatRupiah,
+  formatUmkmPriceDisplay,
   generateInquiryCode,
   validatePromoInquiryForm,
 } from '../utils/umkmLogic';
@@ -154,7 +154,7 @@ export function SavedPromoDrawer({
                         {item.productName} — {item.businessName}
                       </span>
                       <span className="font-mono tabular-nums text-[#0F2744] shrink-0">
-                        {formatRupiah(item.estimatedPrice)}
+                        {formatUmkmPriceDisplay(item.estimatedPrice)}
                       </span>
                     </div>
                   ))}
@@ -225,7 +225,7 @@ export function SavedPromoDrawer({
 
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono tabular-nums text-xs font-semibold text-[#0F2744]">
-                          {formatRupiah(item.estimatedPrice)}
+                          {formatUmkmPriceDisplay(item.estimatedPrice)}
                         </span>
                         <a
                           href={buildWhatsAppUrl(
