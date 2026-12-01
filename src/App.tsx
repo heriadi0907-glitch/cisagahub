@@ -659,8 +659,8 @@ export default function App() {
               regulerCount={regulerActiveCount}
               villages={CISAGA_VILLAGES}
               listings={publicListings}
-              onExploreVillage={handleFilterByVillage}
-              onExploreDirectory={() => handleNavigatePublic('#sebaran-desa')}
+              onSelectListing={setSelectedListing}
+              onRegisterFreeUmkm={() => handleNavigatePublic('#daftar-mitra')}
             />
 
             <PremiumTopSection

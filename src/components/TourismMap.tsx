@@ -6,9 +6,10 @@ import {
   Map as GoogleMap,
   Pin,
   useApiLoadingStatus,
+  useMap,
 } from '@vis.gl/react-google-maps';
 import { ExternalLink, MapPin, Star } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CISAGA_CENTER_COORDINATES, CISAGA_VILLAGE_COORDINATES } from '../data/tourismData';
 import type { TourismDestination } from '../types/tourism';
 import { buildTourismMapsUrl } from '../utils/tourismLogic';
@@ -68,6 +69,7 @@ function LiveGoogleMapCanvas({
   onSelectVillage,
 }: TourismMapProps) {
   const loadingStatus = useApiLoadingStatus();
+  const map = useMap();
   const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
 
   const activeMarker = useMemo(
@@ -84,6 +86,12 @@ function LiveGoogleMapCanvas({
     }
     return CISAGA_CENTER_COORDINATES;
   }, [selectedVillage]);
+
+  useEffect(() => {
+    if (!map) return;
+    map.panTo(center);
+    map.setZoom(selectedVillage === 'Semua Desa' ? 12 : 14);
+  }, [map, center, selectedVillage]);
 
   if (
     loadingStatus === APILoadingStatus.FAILED ||
@@ -104,7 +112,6 @@ function LiveGoogleMapCanvas({
       <GoogleMap
         mapId="DEMO_MAP_ID"
         defaultCenter={center}
-        center={center}
         defaultZoom={selectedVillage === 'Semua Desa' ? 12 : 14}
         gestureHandling="cooperative"
         internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}

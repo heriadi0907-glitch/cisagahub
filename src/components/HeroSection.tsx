@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { UmkmListing, VillageInfo } from '../types/umkm';
 import {
-  buildCisagaProfileSlides,
+  buildUmkmHeroSlides,
   getNextSlideIndex,
-  type CisagaProfileSlide,
-} from '../utils/cisagaProfileSlides';
+  type UmkmHeroSlide,
+} from '../utils/umkmHeroSlides';
 import { ProductImage } from './ProductImage';
 import { ScrollRevealHeading } from './ScrollRevealHeading';
 
@@ -15,11 +15,11 @@ interface HeroSectionProps {
   regulerCount: number;
   villages: VillageInfo[];
   listings: UmkmListing[];
-  onExploreVillage: (villageName: string) => void;
-  onExploreDirectory: () => void;
+  onSelectListing: (listing: UmkmListing) => void;
+  onRegisterFreeUmkm: () => void;
 }
 
-const AUTOPLAY_INTERVAL_MS = 5500;
+const AUTOPLAY_INTERVAL_MS = 4500;
 
 export function HeroSection({
   totalPartnerCount,
@@ -27,8 +27,8 @@ export function HeroSection({
   regulerCount,
   villages,
   listings,
-  onExploreVillage,
-  onExploreDirectory,
+  onSelectListing,
+  onRegisterFreeUmkm,
 }: HeroSectionProps) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -41,17 +41,21 @@ export function HeroSection({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const slides = useMemo(
-    () => buildCisagaProfileSlides(villages, listings, totalPartnerCount),
-    [villages, listings, totalPartnerCount]
-  );
+  const slides = useMemo(() => buildUmkmHeroSlides(listings), [listings]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
 
+  const tabListRef = useRef<HTMLDivElement | null>(null);
+  const tabItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
   const safeIndex = activeIndex < slides.length ? activeIndex : 0;
   const activeSlide = slides[safeIndex];
+
+  useEffect(() => {
+    tabItemRefs.current.length = slides.length;
+  }, [slides.length]);
 
   useEffect(() => {
     if (!isAutoPlaying || isPausedByHover || prefersReducedMotion || slides.length <= 1) {
@@ -62,6 +66,18 @@ export function HeroSection({
     }, AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isAutoPlaying, isPausedByHover, prefersReducedMotion, slides.length]);
+
+  useEffect(() => {
+    const container = tabListRef.current;
+    const activeTab = tabItemRefs.current[safeIndex];
+    if (!container || !activeTab) return;
+    const targetLeft =
+      activeTab.offsetLeft - container.clientWidth / 2 + activeTab.clientWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [safeIndex, prefersReducedMotion]);
 
   const handleStep = (direction: 'prev' | 'next') => {
     setActiveIndex((prev) => getNextSlideIndex(prev, direction, slides.length));
@@ -81,11 +97,11 @@ export function HeroSection({
     }
   };
 
-  const handleExploreSlide = (slide: CisagaProfileSlide) => {
-    if (slide.villageFilterTarget) {
-      onExploreVillage(slide.villageFilterTarget);
+  const handleExploreSlide = (slide: UmkmHeroSlide) => {
+    if (slide.listing) {
+      onSelectListing(slide.listing);
     } else {
-      onExploreDirectory();
+      onRegisterFreeUmkm();
     }
   };
 
@@ -131,13 +147,13 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right Interactive Regional Profile Slider */}
+          {/* Right Interactive UMKM Showcase Slider */}
           <div className="lg:col-span-7 flex flex-col">
             <div
               role="region"
               aria-roledescription="carousel"
-              aria-label="Slide Profil Wilayah Kecamatan Cisaga"
-              data-testid="cisaga-profile-slider"
+              aria-label="Slide Etalase UMKM CISAGA HUB"
+              data-testid="cisaga-umkm-slider"
               onMouseEnter={() => setIsPausedByHover(true)}
               onMouseLeave={() => setIsPausedByHover(false)}
               onFocusCapture={() => setIsPausedByHover(true)}
@@ -163,20 +179,22 @@ export function HeroSection({
 
                 <div className="relative z-10 flex items-center justify-between gap-3 px-4 pt-3.5 sm:px-5 sm:pt-4">
                   <div className="text-xs font-mono tabular-nums text-white/95 flex items-center gap-2 min-w-0">
-                    <span className="font-semibold text-[#FDBA74]">
+                    <span className="font-semibold text-[#FDBA74] shrink-0">
                       {activeSlide.indexLabel} / {String(slides.length).padStart(2, '0')}
                     </span>
-                    <span aria-hidden="true" className="text-white/50">
+                    <span aria-hidden="true" className="text-white/50 shrink-0">
                       ·
                     </span>
-                    <span className="truncate">{activeSlide.coordinatesLabel}</span>
+                    <span className="truncate">{activeSlide.businessMeta}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setIsAutoPlaying((prev) => !prev)}
-                      aria-label={isAutoPlaying ? 'Jeda putar otomatis slide' : 'Putar otomatis slide'}
+                      aria-label={
+                        isAutoPlaying ? 'Jeda putar otomatis slide' : 'Putar otomatis slide'
+                      }
                       aria-pressed={!isAutoPlaying}
                       className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0B1E36]/75 hover:bg-[#0F2744] text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
@@ -189,7 +207,7 @@ export function HeroSection({
                     <button
                       type="button"
                       onClick={() => handleStep('prev')}
-                      aria-label="Slide profil wilayah sebelumnya"
+                      aria-label="Slide UMKM sebelumnya"
                       className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0B1E36]/75 hover:bg-[#EA580C] text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -197,7 +215,7 @@ export function HeroSection({
                     <button
                       type="button"
                       onClick={() => handleStep('next')}
-                      aria-label="Slide profil wilayah berikutnya"
+                      aria-label="Slide UMKM berikutnya"
                       className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0B1E36]/75 hover:bg-[#EA580C] text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -205,7 +223,7 @@ export function HeroSection({
                   </div>
                 </div>
 
-                {/* Bottom Measured Scrim + Regional Profile Copy */}
+                {/* Bottom Measured Scrim + UMKM Showcase Copy */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-64 sm:h-72 bg-gradient-to-t from-[#0B1E36]/95 via-[#0B1E36]/80 to-transparent"
@@ -213,11 +231,11 @@ export function HeroSection({
 
                 <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
                   <p className="text-xs font-semibold text-[#FDBA74] mb-0.5 truncate">
-                    Profil Wilayah · {activeSlide.subtitle}
+                    {activeSlide.kicker}
                   </p>
                   <h2
                     data-testid="active-slide-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-white leading-tight mb-1"
+                    className="font-display text-xl sm:text-2xl font-bold text-white leading-tight mb-1 truncate"
                   >
                     {activeSlide.title}
                   </h2>
@@ -227,11 +245,11 @@ export function HeroSection({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/15">
                     <p className="text-xs font-mono tabular-nums text-white/90">
-                      <span className="font-semibold text-white">{activeSlide.umkmCount} UMKM</span>{' '}
+                      <span className="font-semibold text-white">{activeSlide.priceText}</span>{' '}
                       <span aria-hidden="true" className="text-white/50 mx-1">
                         ·
                       </span>{' '}
-                      <span>{activeSlide.featuredSector}</span>
+                      <span>{activeSlide.extraMeta}</span>
                     </p>
 
                     <button
@@ -240,9 +258,7 @@ export function HeroSection({
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span>
-                        {activeSlide.villageFilterTarget
-                          ? `Lihat UMKM ${activeSlide.shortLabel}`
-                          : 'Lihat Direktori Wilayah'}
+                        {activeSlide.listing ? 'Lihat Detail UMKM' : 'Daftarkan UMKM Free'}
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </button>
@@ -250,30 +266,37 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* Bottom Interactive Regional Selector Strip */}
+              {/* Bottom Interactive UMKM Selector Strip — scrollable so ALL active UMKM fit cleanly */}
               <div
+                ref={tabListRef}
                 role="tablist"
-                aria-label="Pilih slide profil wilayah Kecamatan Cisaga"
+                aria-label="Pilih UMKM pada slide hero"
                 onKeyDown={handleTabKeyDown}
-                className="bg-[#F8FAFC] border-t border-[#E2E8F0] p-1.5 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1"
+                className="bg-[#F8FAFC] border-t border-[#E2E8F0] p-1.5 flex items-center gap-1.5 overflow-x-auto"
               >
                 {slides.map((slide, index) => {
                   const isActive = index === safeIndex;
                   return (
                     <button
                       key={slide.id}
+                      ref={(el) => {
+                        tabItemRefs.current[index] = el;
+                      }}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      aria-label={`Slide ${slide.indexLabel}: ${slide.title}`}
-                      title={slide.title}
+                      aria-label={`Slide ${slide.indexLabel}: ${slide.shortLabel} (${slide.title})`}
+                      title={`${slide.shortLabel} — ${slide.title}`}
                       onClick={() => handleSelectSlide(index)}
-                      className={`w-full px-2 py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors duration-150 truncate cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] ${
+                      className={`px-2.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 max-w-[190px] truncate cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] ${
                         isActive
                           ? 'bg-[#0F2744] text-white font-semibold'
                           : 'text-[#475569] hover:text-[#0F2744] hover:bg-white'
                       }`}
                     >
+                      <span className="font-mono tabular-nums opacity-75 mr-1">
+                        {slide.indexLabel}
+                      </span>
                       {slide.shortLabel}
                     </button>
                   );
