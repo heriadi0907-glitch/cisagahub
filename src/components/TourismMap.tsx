@@ -8,8 +8,8 @@ import {
   useApiLoadingStatus,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { ExternalLink, MapPin, Star } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, ExternalLink, MapPin, Star } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CISAGA_CENTER_COORDINATES, CISAGA_VILLAGE_COORDINATES } from '../data/tourismData';
 import type { TourismDestination } from '../types/tourism';
 import { buildTourismMapsUrl } from '../utils/tourismLogic';
@@ -21,7 +21,16 @@ interface TourismMapProps {
   onSelectVillage?: (village: string) => void;
 }
 
-const CLIENT_GOOGLE_MAPS_KEY =
+type GoogleMapsErrorCode =
+  | 'RefererNotAllowedMapError'
+  | 'ApiNotActivatedMapError'
+  | 'InvalidKeyMapError'
+  | 'BillingNotEnabledMapError'
+  | 'OverQuotaMapError'
+  | 'AuthFailure'
+  | 'LoadError';
+
+const BUILD_GOOGLE_MAPS_KEY =
   (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
 
 const SVG_BOUNDS = {
@@ -62,14 +71,60 @@ function getDestinationCoordinates(dest: TourismDestination): { lat: number; lng
     : { lat: CISAGA_CENTER_COORDINATES.lat, lng: CISAGA_CENTER_COORDINATES.lng };
 }
 
+function detectMapsErrorCode(text: string): GoogleMapsErrorCode | null {
+  if (text.includes('RefererNotAllowedMapError') || text.includes('UnauthorizedURLForClientIdMapError')) {
+    return 'RefererNotAllowedMapError';
+  }
+  if (text.includes('ApiNotActivatedMapError') || text.includes('ApiProjectMapError')) {
+    return 'ApiNotActivatedMapError';
+  }
+  if (text.includes('BillingNotEnabledMapError')) {
+    return 'BillingNotEnabledMapError';
+  }
+  if (text.includes('OverQuotaMapError')) {
+    return 'OverQuotaMapError';
+  }
+  if (text.includes('InvalidKeyMapError')) {
+    return 'InvalidKeyMapError';
+  }
+  return null;
+}
+
+function formatFallbackNotice(errorCode: GoogleMapsErrorCode | null): string | null {
+  if (!errorCode) return null;
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin ? window.location.origin : 'domain ini';
+
+  switch (errorCode) {
+    case 'RefererNotAllowedMapError':
+      return `Domain ${origin} belum diizinkan pada pengaturan pembatasan HTTP Referrer API Key Google Maps. Peta otomatis beralih ke mode direktori 11 desa Cisaga.`;
+    case 'ApiNotActivatedMapError':
+      return 'Maps JavaScript API belum aktif pada proyek Google Cloud untuk key ini. Peta otomatis beralih ke mode direktori 11 desa Cisaga.';
+    case 'BillingNotEnabledMapError':
+    case 'OverQuotaMapError':
+      return 'Penagihan atau kuota Google Maps Platform belum tersedia. Peta otomatis beralih ke mode direktori 11 desa Cisaga.';
+    case 'InvalidKeyMapError':
+    case 'AuthFailure':
+      return `Otorisasi API Key Google Maps ditolak untuk domain ${origin} (periksa pembatasan HTTP Referrer atau status key di Google Cloud Console). Peta otomatis beralih ke mode direktori 11 desa Cisaga.`;
+    default:
+      return 'Google Maps tidak dapat dimuat di browser ini. Peta otomatis beralih ke mode direktori 11 desa Cisaga.';
+  }
+}
+
+interface LiveGoogleMapCanvasProps extends TourismMapProps {
+  onRuntimeError: (code: GoogleMapsErrorCode) => void;
+}
+
 function LiveGoogleMapCanvas({
   destinations,
   selectedVillage,
   onSelectDestination,
-  onSelectVillage,
-}: TourismMapProps) {
+  onRuntimeError,
+}: LiveGoogleMapCanvasProps) {
   const loadingStatus = useApiLoadingStatus();
   const map = useMap();
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const prevVillageRef = useRef(selectedVillage);
   const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
 
   const activeMarker = useMemo(
@@ -89,26 +144,48 @@ function LiveGoogleMapCanvas({
 
   useEffect(() => {
     if (!map) return;
+    if (prevVillageRef.current === selectedVillage) return;
+    prevVillageRef.current = selectedVillage;
     map.panTo(center);
     map.setZoom(selectedVillage === 'Semua Desa' ? 12 : 14);
   }, [map, center, selectedVillage]);
+
+  useEffect(() => {
+    if (loadingStatus === APILoadingStatus.AUTH_FAILURE) {
+      onRuntimeError('AuthFailure');
+    } else if (loadingStatus === APILoadingStatus.FAILED) {
+      onRuntimeError('LoadError');
+    }
+  }, [loadingStatus, onRuntimeError]);
+
+  useEffect(() => {
+    const container = wrapperRef.current;
+    if (!container || typeof MutationObserver === 'undefined') return;
+
+    const checkForGoogleErrOverlay = () => {
+      if (container.querySelector('.gm-err-container')) {
+        onRuntimeError('AuthFailure');
+      }
+    };
+
+    checkForGoogleErrOverlay();
+    const observer = new MutationObserver(checkForGoogleErrOverlay);
+    observer.observe(container, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [onRuntimeError]);
 
   if (
     loadingStatus === APILoadingStatus.FAILED ||
     loadingStatus === APILoadingStatus.AUTH_FAILURE
   ) {
-    return (
-      <SpatialCisagaFallbackMap
-        destinations={destinations}
-        selectedVillage={selectedVillage}
-        onSelectDestination={onSelectDestination}
-        onSelectVillage={onSelectVillage}
-      />
-    );
+    return null;
   }
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[430px] rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
+    <div
+      ref={wrapperRef}
+      className="relative w-full h-[380px] sm:h-[430px] rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]"
+    >
       <GoogleMap
         mapId="DEMO_MAP_ID"
         defaultCenter={center}
@@ -167,12 +244,17 @@ function LiveGoogleMapCanvas({
   );
 }
 
+interface SpatialCisagaFallbackMapProps extends TourismMapProps {
+  fallbackNotice?: string | null;
+}
+
 function SpatialCisagaFallbackMap({
   destinations,
   selectedVillage,
   onSelectDestination,
   onSelectVillage,
-}: TourismMapProps) {
+  fallbackNotice,
+}: SpatialCisagaFallbackMapProps) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
 
   const focusedDestination = useMemo(
@@ -210,6 +292,16 @@ function SpatialCisagaFallbackMap({
           </span>
         </div>
       </div>
+
+      {fallbackNotice && (
+        <div
+          role="status"
+          className="px-4 py-2.5 bg-[#FFF7ED] border-b border-[#FED7AA] text-xs text-[#9A3412] flex items-start gap-2"
+        >
+          <AlertCircle className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{fallbackNotice}</span>
+        </div>
+      )}
 
       <div className="relative bg-[#F8FAFC]">
         <svg
@@ -263,10 +355,7 @@ function SpatialCisagaFallbackMap({
                   stroke={isSelected ? '#EA580C' : '#CBD5E1'}
                   strokeWidth="1.5"
                 />
-                <circle
-                  r={5}
-                  fill={isSelected ? '#EA580C' : '#0F2744'}
-                />
+                <circle r={5} fill={isSelected ? '#EA580C' : '#0F2744'} />
                 <text
                   y={-12}
                   textAnchor="middle"
@@ -370,18 +459,77 @@ function SpatialCisagaFallbackMap({
 }
 
 export function TourismMap(props: TourismMapProps) {
-  if (!CLIENT_GOOGLE_MAPS_KEY) {
-    return <SpatialCisagaFallbackMap {...props} />;
+  const [apiKey, setApiKey] = useState(BUILD_GOOGLE_MAPS_KEY);
+  const [runtimeErrorCode, setRuntimeErrorCode] = useState<GoogleMapsErrorCode | null>(null);
+
+  useEffect(() => {
+    if (BUILD_GOOGLE_MAPS_KEY) return;
+    let cancelled = false;
+    fetch('/api/tourism/config')
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data: { clientMapKey?: string }) => {
+        if (!cancelled && typeof data.clientMapKey === 'string' && data.clientMapKey.trim()) {
+          setApiKey(data.clientMapKey.trim());
+        }
+      })
+      .catch(() => {
+        // Fallback spatial map handles missing key cleanly
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!apiKey || runtimeErrorCode || typeof window === 'undefined') return;
+
+    const win = window as unknown as { gm_authFailure?: () => void };
+    const previousAuthFailure = win.gm_authFailure;
+    win.gm_authFailure = () => {
+      setRuntimeErrorCode((prev) => prev ?? 'AuthFailure');
+      if (typeof previousAuthFailure === 'function') {
+        previousAuthFailure();
+      }
+    };
+
+    const origConsoleError = console.error;
+    console.error = (...args: unknown[]) => {
+      origConsoleError.apply(console, args);
+      const joined = args.map((item) => String(item ?? '')).join(' ');
+      const detected = detectMapsErrorCode(joined);
+      if (detected) {
+        setRuntimeErrorCode(detected);
+      }
+    };
+
+    return () => {
+      if (previousAuthFailure) {
+        win.gm_authFailure = previousAuthFailure;
+      } else {
+        delete win.gm_authFailure;
+      }
+      console.error = origConsoleError;
+    };
+  }, [apiKey, runtimeErrorCode]);
+
+  if (!apiKey || runtimeErrorCode) {
+    return (
+      <SpatialCisagaFallbackMap
+        {...props}
+        fallbackNotice={formatFallbackNotice(runtimeErrorCode)}
+      />
+    );
   }
 
   return (
     <APIProvider
-      apiKey={CLIENT_GOOGLE_MAPS_KEY}
+      apiKey={apiKey}
       language="id"
       region="ID"
       libraries={['marker']}
+      onError={() => setRuntimeErrorCode((prev) => prev ?? 'LoadError')}
     >
-      <LiveGoogleMapCanvas {...props} />
+      <LiveGoogleMapCanvas {...props} onRuntimeError={setRuntimeErrorCode} />
     </APIProvider>
   );
 }

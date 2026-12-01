@@ -1,4 +1,4 @@
-import { CISAGA_VILLAGES } from '../data/cisagaData';
+import { CISAGA_VILLAGES } from '../data/cisagaData.ts';
 import {
   TOURISM_CATEGORIES,
   TOURISM_STATUSES,
@@ -7,7 +7,7 @@ import {
   type TourismDestinationFormData,
   type TourismOperationalStatus,
   type TourismStatus,
-} from '../types/tourism';
+} from '../types/tourism.ts';
 
 export const TOURISM_CATEGORY_SET = new Set<TourismCategory>(TOURISM_CATEGORIES);
 export const TOURISM_STATUS_SET = new Set<TourismStatus>(TOURISM_STATUSES);

@@ -503,9 +503,11 @@ async function startServer() {
 
   // Jelajah Cisaga — Google Places API (New) configuration, live photo proxy & admin sync
   app.get('/api/tourism/config', (_req, res) => {
+    const runtimeClientKey = process.env.VITE_GOOGLE_MAPS_API_KEY?.trim() || '';
     res.json({
       placesApiConfigured: isGooglePlacesApiConfigured(),
       clientMapConfigured: isClientGoogleMapConfigured(),
+      ...(runtimeClientKey ? { clientMapKey: runtimeClientKey } : {}),
     });
   });
 

@@ -1,4 +1,4 @@
-import { UMKM_IMAGE_PRESETS } from '../data/cisagaData';
+import { UMKM_IMAGE_PRESETS } from '../data/cisagaData.ts';
 import type {
   AdminUmkmFormData,
   BusinessCategory,
