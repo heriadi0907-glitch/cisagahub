@@ -137,28 +137,28 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
   return (
     <section
       id="tentang"
-      className="scroll-mt-14 py-7 sm:py-9 bg-white border-b border-[#E2E8F0]"
+      className="scroll-mt-14 py-5 sm:py-6 bg-white border-b border-[#E2E8F0]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-7">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-5">
         {/* Header & Logo Showcase + Meaning of Name & Slogan */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pb-7 border-b border-[#E2E8F0]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center pb-5 border-b border-[#E2E8F0]">
           <div className="lg:col-span-5">
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
-              <div className="bg-white rounded-lg border border-[#E2E8F0] p-3 flex items-center justify-center">
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5">
+              <div className="bg-white rounded-lg border border-[#E2E8F0] p-2.5 flex items-center justify-center">
                 <img
                   src={CISAGA_HUB_LOGO_PATH}
                   alt="Logo Resmi CISAGA HUB — Dukung UMKM Cisaga, Go Digital Bersama"
-                  className="w-full max-w-[280px] h-auto object-contain"
+                  className="w-full max-w-[260px] h-auto object-contain"
                 />
               </div>
-              <div className="mt-3 pt-3 border-t border-[#E2E8F0] text-center">
+              <div className="mt-2.5 pt-2.5 border-t border-[#E2E8F0] text-center">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
                   Filosofi Slogan
                 </p>
-                <p className="font-display text-base font-bold text-[#0F2744] mt-0.5">
+                <p className="font-display text-base font-bold text-[#0F2744] leading-tight mt-0.5">
                   &ldquo;Dukung UMKM Cisaga, Go Digital Bersama.&rdquo;
                 </p>
-                <p className="text-xs text-[#475569] leading-relaxed mt-1">
+                <p className="text-xs text-[#475569] leading-snug mt-1">
                   Mengajak masyarakat bersama-sama mendukung perkembangan usaha lokal melalui
                   teknologi digital sebagai jembatan antara pelaku usaha dan konsumen.
                 </p>
@@ -166,17 +166,17 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-3.5">
+          <div className="lg:col-span-7 space-y-3">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#EA580C] mb-1">
+              <p className="text-xs font-semibold tracking-wide text-[#EA580C] mb-0.5">
                 Tentang CISAGA HUB · Filosofi &amp; Makna Logo
               </p>
               <ScrollRevealHeading
                 as="h2"
                 text="Pusat Penghubung Potensi & Pelaku UMKM Kecamatan Cisaga"
-                className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-2"
+                className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight mb-1.5"
               />
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-snug">
                 Cisaga Hub merupakan platform digital yang hadir sebagai pusat informasi, promosi,
                 dan pengembangan Usaha Mikro, Kecil, dan Menengah (UMKM) di Kecamatan Cisaga,
                 Kabupaten Ciamis. Nama Cisaga Hub merepresentasikan semangat untuk menghubungkan
@@ -186,26 +186,26 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
             </div>
 
             {/* Makna Nama CISAGA HUB */}
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-2.5">
-              <h3 className="font-display text-sm sm:text-base font-bold text-[#0F2744]">
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 space-y-2">
+              <h3 className="font-display text-sm sm:text-base font-bold text-[#0F2744] leading-tight">
                 Makna Nama CISAGA HUB
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                <div className="bg-white border border-[#E2E8F0] rounded-lg p-3">
+                <div className="bg-white border border-[#E2E8F0] rounded-lg p-2.5">
                   <p className="font-mono text-xs font-bold text-[#0F2744] mb-0.5">CISAGA</p>
-                  <p className="text-xs text-[#475569] leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-snug">
                     Identitas wilayah dan representasi seluruh potensi masyarakat Kecamatan Cisaga.
                   </p>
                 </div>
-                <div className="bg-white border border-[#E2E8F0] rounded-lg p-3">
+                <div className="bg-white border border-[#E2E8F0] rounded-lg p-2.5">
                   <p className="font-mono text-xs font-bold text-[#C2410C] mb-0.5">HUB</p>
-                  <p className="text-xs text-[#475569] leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-snug">
                     Pusat penghubung atau pusat ekosistem yang mempertemukan berbagai pihak dalam
                     satu wadah.
                   </p>
                 </div>
               </div>
-              <p className="text-xs font-medium text-[#0F2744]">
+              <p className="text-xs font-medium text-[#0F2744] leading-snug">
                 Makna utuh:{' '}
                 <span className="text-[#475569] font-normal">
                   Pusat penghubung potensi dan pelaku UMKM Kecamatan Cisaga melalui pemanfaatan
@@ -217,25 +217,25 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
         </div>
 
         {/* 1. Filosofi 6 Unsur Logo */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="max-w-[68ch]">
             <p className="text-xs font-semibold text-[#C2410C] mb-0.5">1. Filosofi Logo</p>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight leading-tight">
               Sinergi Potensi Alam, Ekonomi Masyarakat &amp; Teknologi Digital
             </h3>
-            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-snug">
               Logo Cisaga Hub menggabungkan unsur potensi alam, kegiatan ekonomi masyarakat, dan
               teknologi digital sebagai identitas daerah yang terus berkembang.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {LOGO_PHILOSOPHY_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.code}
-                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-2"
+                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div
@@ -247,12 +247,10 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
                       Unsur {item.code}
                     </span>
                   </div>
-                  <h4 className="font-display text-sm sm:text-base font-bold text-[#0F2744]">
+                  <h4 className="font-display text-sm sm:text-base font-bold text-[#0F2744] leading-tight">
                     {item.title}
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                    {item.description}
-                  </p>
+                  <p className="text-xs text-[#475569] leading-snug">{item.description}</p>
                 </div>
               );
             })}
@@ -260,11 +258,13 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
         </div>
 
         {/* 2. Makna Warna + 6. Identitas Utama Brand */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-2.5">
             <div className="flex items-center gap-2">
               <Palette className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
-              <h3 className="font-display text-lg font-bold text-[#0F2744]">2. Makna Warna</h3>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#0F2744] leading-tight">
+                2. Makna Warna
+              </h3>
             </div>
             <div className="divide-y divide-[#E2E8F0] bg-white border border-[#E2E8F0] rounded-lg overflow-hidden">
               {COLOR_MEANINGS.map((color) => (
@@ -274,18 +274,20 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-semibold text-[#0F2744]">{color.name}</p>
-                    <p className="text-xs text-[#475569]">{color.meaning}</p>
+                    <p className="text-xs sm:text-sm font-semibold text-[#0F2744] leading-tight">
+                      {color.name}
+                    </p>
+                    <p className="text-xs text-[#475569] leading-snug">{color.meaning}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-3">
+          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-2.5">
             <div className="flex items-center gap-2">
               <Target className="w-4 h-4 text-[#0F2744]" aria-hidden="true" />
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#0F2744]">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#0F2744] leading-tight">
                 Identitas Utama Brand
               </h3>
             </div>
@@ -298,7 +300,7 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
                     {row.label}
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#0F2744] sm:text-right">
+                  <span className="text-xs sm:text-sm font-medium text-[#0F2744] sm:text-right leading-snug">
                     {row.value}
                   </span>
                 </div>
@@ -308,27 +310,27 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
         </div>
 
         {/* 5. Visi & Misi */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-5 bg-[#0F2744] text-white rounded-xl p-5 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div className="lg:col-span-5 bg-[#0F2744] text-white rounded-xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#FDBA74] mb-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FDBA74] mb-1">
                 Visi CISAGA HUB
               </p>
-              <h3 className="font-display text-lg sm:text-xl font-bold mb-2.5 leading-snug">
+              <h3 className="font-display text-lg sm:text-xl font-bold mb-2 leading-tight">
                 Ekosistem Digital UMKM Kecamatan Cisaga yang Inovatif &amp; Berkelanjutan
               </h3>
-              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/90 leading-snug">
                 Menjadi pusat ekosistem digital UMKM Kecamatan Cisaga yang inovatif, inklusif, dan
                 berkelanjutan dalam mendorong pertumbuhan ekonomi lokal serta memperluas jangkauan
                 pasar produk unggulan daerah.
               </p>
             </div>
-            <p className="text-xs text-[#FDBA74] font-medium pt-4 mt-4 border-t border-white/15">
+            <p className="text-xs text-[#FDBA74] font-medium pt-3 mt-3 border-t border-white/15">
               Dukung UMKM Cisaga, Go Digital Bersama.
             </p>
           </div>
 
-          <div className="lg:col-span-7 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-3">
+          <div className="lg:col-span-7 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
               Misi CISAGA HUB
             </p>
@@ -342,11 +344,11 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
-                    <h4 className="text-xs sm:text-sm font-bold text-[#0F2744]">{mission.title}</h4>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#0F2744] leading-tight">
+                      {mission.title}
+                    </h4>
                   </div>
-                  <p className="text-xs text-[#475569] leading-relaxed">
-                    {mission.description}
-                  </p>
+                  <p className="text-xs text-[#475569] leading-snug">{mission.description}</p>
                 </div>
               ))}
             </div>
@@ -354,21 +356,21 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
         </div>
 
         {/* Kesimpulan Filosofis */}
-        <div className="bg-[#FFF7ED] border border-[#FDBA74]/60 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3.5">
-          <div className="w-9 h-9 rounded-lg bg-[#EA580C] text-white inline-flex items-center justify-center shrink-0">
+        <div className="bg-[#FFF7ED] border border-[#FDBA74]/60 rounded-xl p-4 flex flex-col sm:flex-row items-start gap-3">
+          <div className="w-8 h-8 rounded-lg bg-[#EA580C] text-white inline-flex items-center justify-center shrink-0">
             <Quote className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
               Kesimpulan Filosofis
             </p>
-            <p className="text-xs sm:text-sm text-[#0F2744] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0F2744] leading-snug">
               Cisaga Hub membawa gagasan bahwa setiap potensi lokal memiliki peluang untuk
               berkembang ketika dipertemukan dengan teknologi. Dari hasil pertanian, peternakan,
               hingga produk kuliner masyarakat, semuanya memiliki tempat untuk dikenal,
               dipromosikan, dan berkembang melalui satu ekosistem digital.
             </p>
-            <p className="font-display text-sm font-bold text-[#0F2744]">
+            <p className="font-display text-sm font-bold text-[#0F2744] leading-tight">
               Cisaga Hub — Menghubungkan Potensi Lokal, Membangun Ekonomi Digital.
             </p>
           </div>
@@ -378,39 +380,39 @@ export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSe
         <div
           id="di-balik-cisaga-hub"
           data-testid="behind-cisaga-hub-section"
-          className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6"
+          className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            <div className="lg:col-span-4 space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+            <div className="lg:col-span-4 space-y-2.5">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
+                <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-0.5">
                   Profil Pengelola · Ekosistem CISAGA HUB
                 </p>
                 <ScrollRevealHeading
                   as="h3"
                   text="DI BALIK CISAGA HUB"
-                  className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight leading-snug"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight leading-tight"
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#E2E8F0] space-y-2 text-xs">
+              <div className="pt-2.5 border-t border-[#E2E8F0] space-y-1.5 text-xs">
                 <div>
                   <p className="text-[#64748B]">Dikembangkan &amp; Dikelola oleh</p>
-                  <p className="font-semibold text-[#0F2744] mt-0.5">Heriadi</p>
+                  <p className="font-semibold text-[#0F2744]">Heriadi</p>
                 </div>
                 <div>
                   <p className="text-[#64748B]">Identitas Pengelola &amp; Layanan Kreatif</p>
-                  <p className="font-display text-sm font-bold text-[#0F2744] mt-0.5">
+                  <p className="font-display text-sm font-bold text-[#0F2744]">
                     HERIADI DIGITAL CREATIVE
                   </p>
-                  <p className="text-[#475569] italic mt-0.5">
+                  <p className="text-[#475569] italic">
                     &ldquo;Creative Ideas, Digital Solutions.&rdquo;
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+            <div className="lg:col-span-8 space-y-2 text-xs sm:text-sm text-[#475569] leading-snug">
               <p>
                 Cisaga Hub merupakan inisiatif digital yang dikembangkan oleh{' '}
                 <strong className="font-semibold text-[#0F2744]">Heriadi</strong> sebagai upaya

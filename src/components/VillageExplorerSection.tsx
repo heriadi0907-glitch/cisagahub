@@ -29,26 +29,26 @@ export function VillageExplorerSection({
   return (
     <section
       id="sebaran-desa"
-      className="scroll-mt-14 py-7 sm:py-9 bg-white border-y border-[#E2E8F0]"
+      className="scroll-mt-14 py-5 sm:py-6 bg-white border-y border-[#E2E8F0]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-5">
-          <p className="text-xs font-semibold text-[#C2410C] mb-1">
+        <div className="max-w-2xl mb-4">
+          <p className="text-xs font-semibold text-[#C2410C] mb-0.5">
             Direktori UMKM · {villages.length} Desa di Kecamatan Cisaga, Kab. Ciamis, Jawa Barat
           </p>
           <ScrollRevealHeading
             as="h2"
             text="Direktori Usaha Lokal Setiap Desa di Kecamatan Cisaga, Kabupaten Ciamis, Jawa Barat"
-            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2"
+            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight mb-1.5"
           />
-          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+          <p className="text-sm text-[#475569] leading-snug">
             Pilih salah satu dari {villages.length} desa di Kecamatan Cisaga untuk melihat potensi
             unggulan, daftar pelaku UMKM Reguler (Free) dan Premium yang terhubung di CISAGA HUB,
             serta kontak langsung pengelola usaha.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
           <div
             role="tablist"
             aria-label="Daftar desa di Kecamatan Cisaga"
@@ -121,7 +121,7 @@ export function VillageExplorerSection({
               </button>
             </div>
 
-            <p className="text-sm text-[#475569] leading-relaxed mb-4">
+            <p className="text-sm text-[#475569] leading-snug mb-3">
               {activeVillage.description}
             </p>
 

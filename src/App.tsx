@@ -844,18 +844,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F2744]">
+    <div className="min-h-screen flex flex-col bg-white text-[#0F2744]">
       <Navbar
         currentPage={currentRoute.page}
         savedCount={savedItems.length}
         onNavigateRoute={navigateToRoute}
       />
 
-      <main className="flex-1" data-current-page={currentRoute.page}>
+      <main data-current-page={currentRoute.page} className="bg-[#F8FAFC]">
         {renderDedicatedPage()}
       </main>
 
-      <Footer onNavigateRoute={navigateToRoute} />
+      <Footer onNavigateRoute={navigateToRoute} className="flex-1" />
 
       {feedbackMessage && (
         <div

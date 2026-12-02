@@ -66,12 +66,12 @@ export function SavedPromoPage({
     <section
       data-testid="saved-promo-page"
       aria-labelledby="saved-page-title"
-      className="py-7 sm:py-10 bg-[#F8FAFC] min-h-[70vh]"
+      className="py-5 sm:py-6 bg-[#F8FAFC]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
           <div>
-            <p className="text-xs font-semibold text-[#C2410C] mb-1">
+            <p className="text-xs font-semibold text-[#C2410C] mb-0.5">
               Koleksi Pilihan · CISAGA HUB
             </p>
             <ScrollRevealHeading
@@ -79,7 +79,7 @@ export function SavedPromoPage({
               id="saved-page-title"
               text={receipt ? 'Permintaan Informasi Terkirim' : 'Daftar Minat UMKM Tersimpan'}
               start="top 98%"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight"
             />
           </div>
 
@@ -96,7 +96,7 @@ export function SavedPromoPage({
         {receipt ? (
           <div
             data-testid="inquiry-receipt"
-            className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 max-w-2xl mx-auto space-y-6"
+            className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 max-w-2xl mx-auto space-y-4"
           >
             <div className="p-4 bg-[#047857]/5 border border-[#047857]/30 rounded-xl flex items-start gap-3">
               <CheckCircle2
@@ -158,12 +158,12 @@ export function SavedPromoPage({
             </button>
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 sm:p-12 max-w-xl mx-auto text-center">
-            <Bookmark className="w-10 h-10 text-[#475569]/40 mx-auto mb-3" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-[#0F2744] mb-1.5">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 max-w-xl mx-auto text-center">
+            <Bookmark className="w-9 h-9 text-[#475569]/40 mx-auto mb-2.5" aria-hidden="true" />
+            <h2 className="font-display text-xl font-bold text-[#0F2744] leading-tight mb-1">
               Belum ada produk tersimpan
             </h2>
-            <p className="text-sm text-[#475569] max-w-[38ch] mx-auto mb-6 leading-relaxed">
+            <p className="text-sm text-[#475569] max-w-[38ch] mx-auto mb-4 leading-snug">
               Simpan produk atau UMKM dari etalase CISAGA HUB untuk menghubungi pemilik usaha
               atau mengajukan kerja sama secara kolektif.
             </p>
@@ -176,9 +176,9 @@ export function SavedPromoPage({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]">
-              <div className="px-5 py-3.5 flex items-center justify-between gap-2 bg-[#F8FAFC] rounded-t-xl">
+              <div className="px-4 sm:px-5 py-3 flex items-center justify-between gap-2 bg-[#F8FAFC] rounded-t-xl">
                 <span className="text-xs font-semibold text-[#0F2744]">
                   UMKM &amp; Produk Dipilih
                 </span>
@@ -190,7 +190,7 @@ export function SavedPromoPage({
               {items.map((item) => (
                 <div
                   key={`${item.listingId}-${item.variantId}`}
-                  className="p-4 sm:p-5 flex gap-4 items-start"
+                  className="p-3.5 sm:p-4 flex gap-3.5 items-start"
                 >
                   <div className="w-20 h-20 rounded-lg overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9] shrink-0">
                     <ProductImage
@@ -264,13 +264,13 @@ export function SavedPromoPage({
             <form
               onSubmit={handleInquirySubmit}
               noValidate
-              className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 space-y-4"
+              className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-2.5"
             >
               <div>
-                <h2 className="font-display text-lg font-bold text-[#0F2744]">
+                <h2 className="font-display text-lg font-bold text-[#0F2744] leading-tight">
                   Ajukan Kemitraan / Tanya Kolektif
                 </h2>
-                <p className="text-xs text-[#475569] mt-0.5">
+                <p className="text-xs text-[#475569] mt-0.5 leading-snug">
                   Kirim permintaan informasi produk terpilih ke tim koordinator CISAGA HUB.
                 </p>
               </div>
@@ -374,7 +374,7 @@ export function SavedPromoPage({
 
               <button
                 type="submit"
-                className="w-full py-3 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors cursor-pointer"
+                className="w-full py-2.5 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors cursor-pointer"
               >
                 Kirim Permintaan Informasi
               </button>

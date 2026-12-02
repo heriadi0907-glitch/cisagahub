@@ -123,23 +123,23 @@ function DestinationCard({
         )}
       </div>
 
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-        <div className="space-y-1.5">
+      <div className="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+        <div className="space-y-1">
           <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
             <span className="text-[#C2410C] truncate">{destination.category}</span>
             <span className="text-[#0F2744] shrink-0">{destination.village}</span>
           </div>
 
-          <h3 className="font-display text-base font-bold text-[#0F2744] leading-snug line-clamp-2">
+          <h3 className="font-display text-base font-bold text-[#0F2744] leading-tight line-clamp-2">
             {destination.name}
           </h3>
 
-          <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">
+          <p className="text-xs text-[#475569] line-clamp-2 leading-snug">
             {destination.description || destination.address || 'Belum tersedia'}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
+        <div className="pt-2.5 border-t border-[#E2E8F0] space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs">
             {typeof destination.rating === 'number' ? (
               <span className="inline-flex items-center gap-1 font-mono tabular-nums font-semibold text-[#0F2744]">
@@ -246,12 +246,12 @@ export function JelajahCisagaSection({
       id="jelajah-cisaga"
       aria-labelledby="jelajah-cisaga-heading"
       data-testid="jelajah-cisaga-section"
-      className="py-10 sm:py-12 border-t border-[#E2E8F0] bg-[#F8FAFC]"
+      className="py-5 sm:py-6 border-t border-[#E2E8F0] bg-[#F8FAFC]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-5">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
-          <div className="space-y-2 max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-3.5 border-b border-[#E2E8F0]">
+          <div className="space-y-1.5 max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C2410C]">
               <Compass className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               <span>Direktori Pariwisata 11 Desa Kecamatan Cisaga</span>
@@ -260,16 +260,16 @@ export function JelajahCisagaSection({
               as="h2"
               id="jelajah-cisaga-heading"
               text="JELAJAH CISAGA"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight"
             />
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#475569] leading-snug">
               Temukan keindahan alam, kekayaan budaya, dan destinasi rekreasi yang tersebar di
               setiap sudut Kecamatan Cisaga.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 shrink-0">
-            <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-2.5">
+            <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-2">
               <p className="text-[11px] text-[#64748B]">Destinasi Aktif</p>
               <p
                 data-testid="jelajah-active-count"
@@ -278,7 +278,7 @@ export function JelajahCisagaSection({
                 {destinations.length}
               </p>
             </div>
-            <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-2.5">
+            <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-2">
               <p className="text-[11px] text-[#64748B]">Cakupan Wilayah</p>
               <p className="font-mono tabular-nums text-xl font-bold text-[#EA580C]">11 Desa</p>
             </div>
@@ -286,7 +286,7 @@ export function JelajahCisagaSection({
         </div>
 
         {/* Search & Filter Panel */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 sm:p-4 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div className="md:col-span-6 relative">
               <label htmlFor="jelajah-search" className="sr-only">
@@ -377,13 +377,19 @@ export function JelajahCisagaSection({
 
         {/* Popular & Newest highlights (shown when unfiltered and destinations exist) */}
         {!hasActiveFilter && destinations.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
                 <h3 className="font-display text-lg font-bold text-[#0F2744]">Populer</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                className={`grid gap-3 ${
+                  popularDestinations.slice(0, 2).length === 1
+                    ? 'grid-cols-1'
+                    : 'grid-cols-1 sm:grid-cols-2'
+                }`}
+              >
                 {popularDestinations.slice(0, 2).map((dest) => (
                   <DestinationCard
                     key={`pop-${dest.id}`}
@@ -396,12 +402,18 @@ export function JelajahCisagaSection({
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#0F2744]" aria-hidden="true" />
                 <h3 className="font-display text-lg font-bold text-[#0F2744]">Terbaru</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                className={`grid gap-3 ${
+                  newestDestinations.slice(0, 2).length === 1
+                    ? 'grid-cols-1'
+                    : 'grid-cols-1 sm:grid-cols-2'
+                }`}
+              >
                 {newestDestinations.slice(0, 2).map((dest) => (
                   <DestinationCard
                     key={`new-${dest.id}`}
@@ -417,7 +429,7 @@ export function JelajahCisagaSection({
         )}
 
         {/* Complete Active Destination List */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2744]">
               Daftar Lengkap Destinasi ({filteredDestinations.length})
@@ -432,14 +444,14 @@ export function JelajahCisagaSection({
           {filteredDestinations.length === 0 ? (
             <div
               data-testid="jelajah-empty-state"
-              className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 text-center space-y-2"
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 text-center space-y-1.5"
             >
-              <p className="font-display text-lg font-bold text-[#0F2744]">
+              <p className="font-display text-lg font-bold text-[#0F2744] leading-tight">
                 {destinations.length === 0
                   ? 'Belum ada destinasi wisata terverifikasi yang ditayangkan'
                   : 'Tidak ada destinasi yang sesuai dengan filter pencarian'}
               </p>
-              <p className="text-sm text-[#475569] max-w-xl mx-auto">
+              <p className="text-sm text-[#475569] max-w-xl mx-auto leading-snug">
                 {destinations.length === 0
                   ? 'Pengelola CISAGA HUB sedang melakukan pendataan dan verifikasi destinasi wisata resmi dari 11 desa di Kecamatan Cisaga sebelum ditayangkan ke publik.'
                   : 'Coba ubah kata kunci pencarian, pilih desa lain, atau reset kategori wisata.'}
@@ -456,7 +468,15 @@ export function JelajahCisagaSection({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div
+              className={`grid gap-4 ${
+                filteredDestinations.length === 1
+                  ? 'grid-cols-1 max-w-md'
+                  : filteredDestinations.length === 2
+                    ? 'grid-cols-1 sm:grid-cols-2'
+                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
               {filteredDestinations.map((dest) => (
                 <DestinationCard
                   key={dest.id}

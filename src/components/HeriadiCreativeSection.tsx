@@ -68,14 +68,14 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
     <section
       id="layanan-website"
       data-testid="heriadi-creative-section"
-      className="scroll-mt-14 py-9 sm:py-12 bg-white border-t border-[#E2E8F0]"
+      className="scroll-mt-14 py-5 sm:py-6 bg-white border-t border-[#E2E8F0]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7">
         {/* Bagian Layanan & Ajakan Promosi Heriadi Digital Creative */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pb-9 border-b border-[#E2E8F0]">
-          <div className="lg:col-span-6 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start pb-5 border-b border-[#E2E8F0]">
+          <div className="lg:col-span-6 space-y-3">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#475569] mb-1.5">
+              <p className="text-xs font-semibold tracking-wide text-[#475569] mb-1">
                 <span className="text-[#111827] font-bold">
                   {HERIADI_CREATIVE_IDENTITY.brandName}
                 </span>{' '}
@@ -87,23 +87,23 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
               <ScrollRevealHeading
                 as="h2"
                 text={HERIADI_CREATIVE_IDENTITY.sectionTitle}
-                className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight leading-snug"
+                className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight leading-tight"
                 style={{ textWrap: 'balance' }}
               />
             </div>
 
-            <div className="space-y-2.5 text-sm sm:text-[15px] text-[#475569] leading-relaxed max-w-[60ch]">
+            <div className="space-y-2 text-sm text-[#475569] leading-snug max-w-[60ch]">
               <p className="font-medium text-[#111827]">
                 {HERIADI_CREATIVE_IDENTITY.sectionIntro}
               </p>
               <p>{HERIADI_CREATIVE_IDENTITY.sectionDescription}</p>
             </div>
 
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-1.5">
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 space-y-1">
               <p className="text-xs font-semibold text-[#C2410C]">
                 Ajakan Go Digital untuk Pelaku UMKM &amp; Pengunjung
               </p>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#475569] leading-snug">
                 {HERIADI_CREATIVE_IDENTITY.promoInvitation}
               </p>
             </div>
@@ -116,7 +116,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                 fallbackMessage: consultationMessage,
                 testId: 'heriadi-consult-cta',
                 className:
-                  'inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
+                  'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
               })}
               <a
                 href="#paket-website"
@@ -129,8 +129,8 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
           </div>
 
           {/* 7 Jenis Layanan Website */}
-          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
-            <div className="flex items-baseline justify-between gap-2 pb-3 mb-3 border-b border-[#E2E8F0]">
+          <div className="lg:col-span-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5">
+            <div className="flex items-baseline justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#E2E8F0]">
               <h3 className="font-display text-base sm:text-lg font-bold text-[#111827]">
                 Jenis Layanan Pembuatan Website
               </h3>
@@ -143,13 +143,13 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
               {HERIADI_SERVICE_TYPES.map((serviceName, index) => (
                 <li
                   key={serviceName}
-                  className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
+                  className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="font-mono tabular-nums text-xs font-semibold text-[#64748B] shrink-0">
                       {String(index + 1).padStart(2, '0')}.
                     </span>
-                    <span className="text-sm font-medium text-[#111827]">{serviceName}</span>
+                    <span className="text-sm font-medium text-[#111827] leading-snug">{serviceName}</span>
                   </div>
                   <Check className="w-4 h-4 text-[#0F2744] shrink-0" aria-hidden="true" />
                 </li>
@@ -159,8 +159,8 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
         </div>
 
         {/* 4 Paket Harga Pembuatan Website */}
-        <div id="paket-website" className="scroll-mt-16 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div id="paket-website" className="scroll-mt-16 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
             <div className="max-w-[64ch]">
               <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
                 Heriadi Digital Creative · Daftar Paket Resmi
@@ -168,10 +168,10 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
               <ScrollRevealHeading
                 as="h3"
                 text={HERIADI_CREATIVE_IDENTITY.packagesTitle}
-                className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight"
+                className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight leading-tight"
                 style={{ textWrap: 'balance' }}
               />
-              <p className="text-sm text-[#475569] mt-1 leading-relaxed">
+              <p className="text-sm text-[#475569] mt-1 leading-snug">
                 {HERIADI_CREATIVE_IDENTITY.packagesSubtitle}
               </p>
             </div>
@@ -182,7 +182,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
 
           <div
             data-testid="website-pricing-grid"
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch"
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"
           >
             {HERIADI_WEBSITE_PACKAGES.map((pkg: WebsitePackagePlan) => {
               const orderMessage = buildHeriadiPackageOrderMessage(pkg);
@@ -209,10 +209,10 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                       </div>
                     )}
 
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col">
                       {/* Card Header */}
                       <div
-                        className={`pb-3 border-b ${
+                        className={`pb-2.5 border-b ${
                           isHighlighted ? 'border-white/15' : 'border-[#E2E8F0]'
                         }`}
                       >
@@ -226,16 +226,16 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                       </div>
 
                       {/* Package Name & Description */}
-                      <div className="pt-4">
+                      <div className="pt-3">
                         <h4
-                          className={`font-display text-xl font-bold tracking-tight ${
+                          className={`font-display text-lg font-bold tracking-tight leading-tight ${
                             isHighlighted ? 'text-white' : 'text-[#111827]'
                           }`}
                         >
                           Paket {pkg.name}
                         </h4>
                         <p
-                          className={`text-xs sm:text-sm leading-relaxed mt-1.5 min-h-[2.75rem] ${
+                          className={`text-xs leading-snug mt-1 ${
                             isHighlighted ? 'text-white/80' : 'text-[#475569]'
                           }`}
                         >
@@ -245,7 +245,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
 
                       {/* Pricing Display */}
                       <div
-                        className={`mt-4 pt-4 border-t ${
+                        className={`mt-3 pt-3 border-t ${
                           isHighlighted ? 'border-white/15' : 'border-[#E2E8F0]'
                         }`}
                       >
@@ -257,7 +257,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                           {formatRupiah(pkg.normalPrice)}
                         </p>
                         <p
-                          className={`font-mono tabular-nums text-2xl sm:text-3xl font-bold tracking-tight mt-0.5 ${
+                          className={`font-mono tabular-nums text-2xl sm:text-3xl font-bold tracking-tight leading-none mt-0.5 ${
                             isHighlighted ? 'text-white' : 'text-[#111827]'
                           }`}
                         >
@@ -274,12 +274,12 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
 
                       {/* Features List */}
                       <ul
-                        className={`mt-5 pt-4 border-t space-y-2.5 flex-1 ${
+                        className={`mt-3.5 pt-3 border-t space-y-2 flex-1 ${
                           isHighlighted ? 'border-white/15' : 'border-[#E2E8F0]'
                         }`}
                       >
                         {pkg.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                          <li key={feature} className="flex items-start gap-2 text-xs sm:text-sm leading-snug">
                             <Check
                               className={`w-4 h-4 shrink-0 mt-0.5 ${
                                 isHighlighted ? 'text-[#FDBA74]' : 'text-[#047857]'
@@ -296,7 +296,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                   </div>
 
                   {/* Card Footer Action */}
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
+                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-1">
                     {renderWhatsAppOrContactAction({
                       label: 'PESAN SEKARANG',
                       waHref: packageWaHref,
@@ -304,8 +304,8 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                       fallbackMessage: orderMessage,
                       testId: `order-package-${pkg.id}`,
                       className: isHighlighted
-                        ? 'w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]'
-                        : 'w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
+                        ? 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]'
+                        : 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
                     })}
                   </div>
                 </article>
@@ -318,9 +318,9 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
         <div
           id="cara-memesan"
           data-testid="order-flow-section"
-          className="scroll-mt-16 pt-8 border-t border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"
+          className="scroll-mt-16 pt-5 border-t border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start"
         >
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-3.5">
             <div className="max-w-[60ch]">
               <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
                 Alur Pemesanan · 7 Tahap Mudah
@@ -328,17 +328,17 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
               <ScrollRevealHeading
                 as="h3"
                 text={HERIADI_CREATIVE_IDENTITY.orderFlowTitle}
-                className="font-display text-xl sm:text-2xl font-bold text-[#111827] tracking-tight"
+                className="font-display text-xl sm:text-2xl font-bold text-[#111827] tracking-tight leading-tight"
               />
             </div>
 
-            <ol className="relative pl-8 space-y-4">
+            <ol className="relative pl-8 space-y-2.5">
               <span
                 aria-hidden="true"
                 className="absolute left-[13px] top-3 bottom-3 w-px bg-[#CBD5E1]"
               />
               {HERIADI_ORDER_STEPS.map((step) => (
-                <li key={step.stepNumber} className="relative flex items-center gap-3.5 min-h-[2rem]">
+                <li key={step.stepNumber} className="relative flex items-center gap-3 min-h-[1.75rem]">
                   <span
                     className="absolute -left-8 w-7 h-7 rounded-lg bg-[#111827] text-white font-mono tabular-nums text-xs font-semibold inline-flex items-center justify-center shrink-0"
                     aria-hidden="true"
@@ -354,13 +354,13 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
           {/* Ketentuan Pemesanan */}
           <div
             data-testid="order-terms-section"
-            className="lg:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6 space-y-4"
+            className="lg:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-3"
           >
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#475569] mb-1">
                 Transparansi Layanan · Heriadi Digital Creative
               </p>
-              <h4 className="font-display text-lg font-bold text-[#111827]">
+              <h4 className="font-display text-lg font-bold text-[#111827] leading-tight">
                 Ketentuan Pemesanan
               </h4>
             </div>
@@ -369,7 +369,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
               {HERIADI_ORDER_TERMS.map((term) => (
                 <li
                   key={term}
-                  className="py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]"
+                  className="py-2 flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]"
                 >
                   <span
                     aria-hidden="true"
@@ -377,7 +377,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                   >
                     ·
                   </span>
-                  <span className="leading-relaxed">{term}</span>
+                  <span className="leading-snug">{term}</span>
                 </li>
               ))}
             </ul>
@@ -390,7 +390,7 @@ export function HeriadiCreativeSection({ onPrefillContact }: HeriadiCreativeSect
                 fallbackMessage: consultationMessage,
                 testId: 'heriadi-terms-consult-cta',
                 className:
-                  'w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
+                  'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#111827] hover:bg-[#0F2744] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111827]',
               })}
             </div>
           </div>

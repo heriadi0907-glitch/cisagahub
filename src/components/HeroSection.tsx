@@ -110,23 +110,23 @@ export function HeroSection({
   return (
     <section
       id="beranda"
-      className="pt-5 pb-6 sm:pt-7 sm:pb-8 bg-white border-b border-[#E2E8F0]"
+      className="pt-4 pb-5 sm:pt-5 sm:pb-6 bg-white border-b border-[#E2E8F0]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
           {/* Left Narrative Column */}
-          <div className="lg:col-span-5 flex flex-col justify-center py-1">
-            <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-2">
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1.5">
               CISAGA HUB · Digital UMKM Ecosystem Kecamatan Cisaga
             </p>
             <ScrollRevealHeading
               as="h1"
               text="Connecting Local Business, Growing Together."
               start="top 96%"
-              className="font-display font-bold text-[#0F2744] tracking-tight leading-[1.08] mb-3"
-              style={{ fontSize: 'clamp(2.05rem, 3.4vw, 2.9rem)', textWrap: 'balance' }}
+              className="font-display font-bold text-[#0F2744] tracking-tight leading-[1.06] mb-2.5"
+              style={{ fontSize: 'clamp(2.05rem, 3.4vw, 2.85rem)', textWrap: 'balance' }}
             />
-            <p className="text-sm sm:text-base leading-[1.58] text-[#475569] max-w-[48ch] mb-5">
+            <p className="text-sm sm:text-[15px] leading-[1.45] text-[#475569] max-w-[48ch] mb-4">
               Setiap usaha memiliki potensi untuk berkembang.{' '}
               <strong className="font-semibold text-[#0F2744]">CISAGA HUB</strong> hadir sebagai
               jembatan digital yang menghubungkan potensi usaha lokal Kecamatan Cisaga dengan
@@ -249,7 +249,7 @@ export function HeroSection({
                   >
                     {activeSlide.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-white/90 leading-relaxed line-clamp-2 max-w-[58ch] mb-2.5">
+                  <p className="text-xs sm:text-sm text-white/90 leading-snug line-clamp-2 max-w-[58ch] mb-2">
                     {activeSlide.description}
                   </p>
 
@@ -317,30 +317,38 @@ export function HeroSection({
         </div>
 
         {/* Full-Width 4-Column Proof Strip */}
-        <div className="mt-6 pt-5 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="mt-4 pt-4 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <div>
-            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744]">
+            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744] leading-none">
               {totalPartnerCount}
             </p>
-            <p className="text-sm text-[#475569] mt-1">Pelaku UMKM Terdata</p>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-snug">
+              Pelaku UMKM Terdata
+            </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#EA580C]">
+            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#EA580C] leading-none">
               {premiumCount} Premium
             </p>
-            <p className="text-sm text-[#475569] mt-1">Promosi Posisi Teratas</p>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-snug">
+              Promosi Posisi Teratas
+            </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744]">
+            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744] leading-none">
               {regulerCount} Reguler
             </p>
-            <p className="text-sm text-[#475569] mt-1">Etalase Daftar Free</p>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-snug">
+              Etalase Daftar Free
+            </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744]">
+            <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#0F2744] leading-none">
               {villages.length} Desa
             </p>
-            <p className="text-sm text-[#475569] mt-1">Ekosistem Kec. Cisaga</p>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-snug">
+              Ekosistem Kec. Cisaga
+            </p>
           </div>
         </div>
       </div>

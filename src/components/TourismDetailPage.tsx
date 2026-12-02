@@ -71,13 +71,10 @@ export function TourismDetailPage({
 
   if (!isLoaded) {
     return (
-      <section
-        data-testid="tourism-detail-loading"
-        className="py-10 sm:py-14 bg-[#F8FAFC] min-h-[60vh]"
-      >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+      <section data-testid="tourism-detail-loading" className="py-5 sm:py-6 bg-[#F8FAFC]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
           <div className="h-9 w-48 rounded-lg bg-[#E2E8F0] animate-pulse" />
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 space-y-4">
             <div className="h-8 w-1/2 rounded bg-[#E2E8F0] animate-pulse" />
             <div className="aspect-[16/9] w-full rounded-xl bg-[#F1F5F9] animate-pulse" />
           </div>
@@ -88,17 +85,14 @@ export function TourismDetailPage({
 
   if (!destination) {
     return (
-      <section
-        data-testid="tourism-detail-not-found"
-        className="py-12 sm:py-16 bg-[#F8FAFC] min-h-[60vh]"
-      >
+      <section data-testid="tourism-detail-not-found" className="py-6 sm:py-8 bg-[#F8FAFC]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 max-w-xl mx-auto text-center space-y-4">
-            <Compass className="w-10 h-10 text-[#94A3B8] mx-auto" aria-hidden="true" />
-            <h1 className="font-display text-2xl font-bold text-[#0F2744]">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 max-w-xl mx-auto text-center space-y-3">
+            <Compass className="w-9 h-9 text-[#94A3B8] mx-auto" aria-hidden="true" />
+            <h1 className="font-display text-2xl font-bold text-[#0F2744] leading-tight">
               Destinasi Wisata Tidak Ditemukan
             </h1>
-            <p className="text-sm text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#475569] leading-snug">
               Destinasi dengan kode <span className="font-mono text-[#0F2744]">{destinationId}</span>{' '}
               tidak tersedia atau sedang dalam peninjauan di Jelajah Cisaga.
             </p>
@@ -143,11 +137,11 @@ export function TourismDetailPage({
     <section
       aria-labelledby="tourism-detail-title"
       data-testid="tourism-detail-page"
-      className="py-7 sm:py-10 bg-[#F8FAFC] min-h-[70vh]"
+      className="py-5 sm:py-6 bg-[#F8FAFC]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
         {/* Top Back Navigation & Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
           <button
             type="button"
             onClick={onBackToJelajah}
@@ -176,8 +170,8 @@ export function TourismDetailPage({
         </div>
 
         <article className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
-          <div className="px-5 sm:px-8 py-5 border-b border-[#E2E8F0]">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#C2410C] font-semibold mb-1.5">
+          <div className="px-5 sm:px-6 py-4 border-b border-[#E2E8F0]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#C2410C] font-semibold mb-1">
               <span>{destination.category}</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#0F2744]">{destination.village}, Kec. Cisaga</span>
@@ -187,11 +181,11 @@ export function TourismDetailPage({
               id="tourism-detail-title"
               text={destination.name}
               start="top 98%"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] leading-snug"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] leading-tight"
             />
           </div>
 
-          <div className="p-5 sm:p-8 space-y-6">
+          <div className="p-4 sm:p-6 space-y-4">
             {/* Photo Gallery */}
             <div className="space-y-3">
               <div className="aspect-[16/9] max-h-[460px] w-full rounded-xl overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] relative flex items-center justify-center">
@@ -301,20 +295,20 @@ export function TourismDetailPage({
 
             {/* Description */}
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-[#64748B] mb-2">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-[#64748B] mb-1">
                 Deskripsi Destinasi
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#0F2744] leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-[#0F2744] leading-snug whitespace-pre-line">
                 {destination.description || 'Belum tersedia'}
               </p>
             </div>
 
             {/* Address, Coordinates, Hours, Facilities, Contact */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 sm:p-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-3 text-xs">
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-2.5 text-xs">
                 <div>
                   <p className="text-[#64748B] font-semibold mb-0.5">Alamat Lengkap</p>
-                  <p className="text-[#0F2744] text-sm leading-relaxed">
+                  <p className="text-[#0F2744] text-sm leading-snug">
                     {destination.address || 'Belum tersedia'}
                   </p>
                 </div>

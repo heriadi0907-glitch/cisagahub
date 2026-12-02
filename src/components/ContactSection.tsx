@@ -84,9 +84,9 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
     <section
       id="hubungi-kami"
       data-testid="contact-section"
-      className="scroll-mt-14 py-7 sm:py-9 bg-[#F8FAFC] border-t border-[#E2E8F0]"
+      className="scroll-mt-14 py-5 sm:py-6 bg-[#F8FAFC] border-t border-[#E2E8F0]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
         <div className="lg:col-span-5">
           <p className="text-xs font-semibold text-[#C2410C] mb-1">
             Hubungi Saya · Langsung ke Web Portal Admin
@@ -94,26 +94,26 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
           <ScrollRevealHeading
             as="h2"
             text="Kirim Pesan Langsung ke Portal Admin"
-            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight text-balance mb-2"
+            className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight text-balance mb-1.5"
           />
-          <p className="text-sm text-[#475569] leading-relaxed mb-4">
+          <p className="text-sm text-[#475569] leading-snug mb-3.5">
             Punya pertanyaan seputar promosi UMKM Premium, kerja sama reseller, pendampingan
             pendaftaran, atau masukan platform? Pesan Anda masuk langsung ke kotak masuk Panel Admin
             CISAGA HUB untuk ditindaklanjuti.
           </p>
 
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-3">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 space-y-2.5">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-[#0F2744]">Sekretariat CISAGA HUB</p>
-                <p className="text-xs text-[#475569] leading-relaxed mt-0.5">
+                <p className="text-xs text-[#475569] leading-snug mt-0.5">
                   Jl. Raya Cisaga No. 48, Desa Cisaga, Kec. Cisaga, Kab. Ciamis, Jawa Barat 46386
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 pt-2.5 border-t border-[#E2E8F0]">
+            <div className="flex items-start gap-2.5 pt-2 border-t border-[#E2E8F0]">
               <Clock className="w-4 h-4 text-[#0F2744] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-[#0F2744]">Jam Layanan Pengelola</p>
@@ -123,7 +123,7 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 pt-2.5 border-t border-[#E2E8F0]">
+            <div className="flex items-start gap-2.5 pt-2 border-t border-[#E2E8F0]">
               <Mail className="w-4 h-4 text-[#0F2744] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-[#0F2744]">Email Sekretariat</p>
@@ -133,9 +133,9 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
+        <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5">
           {sentMessage ? (
-            <div data-testid="contact-success-card" className="space-y-4">
+            <div data-testid="contact-success-card" className="space-y-3">
               <div className="flex items-center gap-2.5 text-[#047857]">
                 <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <h3 className="font-display text-xl font-bold text-[#0F2744]">
@@ -143,14 +143,14 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
                 </h3>
               </div>
 
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-snug">
                 Terima kasih, <strong className="text-[#0F2744]">{sentMessage.name}</strong>. Pesan
                 Anda sudah tersimpan secara permanen di database dan tampil di kotak masuk admin
                 CISAGA HUB untuk segera ditanggapi melalui email
                 {sentMessage.whatsapp ? ' atau WhatsApp' : ''}.
               </p>
 
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg space-y-1.5 text-xs text-[#475569]">
+              <div className="p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg space-y-1.5 text-xs text-[#475569]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span>
                     Kode Pesan:{' '}
@@ -181,9 +181,9 @@ export function ContactSection({ onSubmitContactMessage, prefillDraft }: Contact
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-3">
+            <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
               <div className="mb-1">
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2744]">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2744] leading-tight">
                   Formulir Hubungi Saya
                 </h3>
                 <p className="text-xs text-[#475569] mt-0.5">

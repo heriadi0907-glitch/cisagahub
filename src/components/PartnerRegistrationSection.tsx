@@ -76,9 +76,9 @@ export function PartnerRegistrationSection({
   };
 
   return (
-    <section id="daftar-mitra" className="scroll-mt-14 py-7 sm:py-9 bg-[#F8FAFC]">
+    <section id="daftar-mitra" className="scroll-mt-14 py-5 sm:py-6 bg-[#F8FAFC]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
           {/* Paket Promosi Comparison */}
           <div id="cerita-cisaga" className="scroll-mt-16 lg:col-span-5">
             <p className="text-xs font-semibold text-[#C2410C] mb-1">
@@ -87,41 +87,41 @@ export function PartnerRegistrationSection({
             <ScrollRevealHeading
               as="h2"
               text="Daftar Gratis atau Tampil Paling Atas di Paket Premium"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight mb-2.5"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight mb-2"
             />
-            <p className="text-sm text-[#475569] leading-relaxed mb-4">
+            <p className="text-sm text-[#475569] leading-snug mb-3.5">
               Setiap pelaku UMKM di Kecamatan Cisaga dapat bergabung tanpa biaya (Reguler). Untuk
               promosi maksimal di halaman utama, usaha terkurasi dapat mengaktifkan status
               Premium.
             </p>
 
             <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
-              <div className="py-3">
-                <div className="flex items-center justify-between gap-2 mb-1">
+              <div className="py-2.5">
+                <div className="flex items-center justify-between gap-2 mb-0.5">
                   <h3 className="text-sm font-semibold text-[#0F2744]">
                     01. Paket Reguler (Daftar Free)
                   </h3>
                   <span className="font-mono text-xs font-semibold text-[#047857]">Gratis</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#475569] leading-snug">
                   Tampil di katalog utama seluruh UMKM, direktori desa asal, serta tautan kontak
                   WhatsApp langsung ke pemilik usaha.
                 </p>
               </div>
-              <div className="py-3">
-                <div className="flex items-center justify-between gap-2 mb-1">
+              <div className="py-2.5">
+                <div className="flex items-center justify-between gap-2 mb-0.5">
                   <h3 className="text-sm font-semibold text-[#0F2744]">
                     02. Paket Premium (Promosi Teratas)
                   </h3>
                   <span className="font-mono text-xs font-semibold text-[#C2410C]">Posisi Atas</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#475569] leading-snug">
                   Ditampilkan di bagian paling atas halaman (Sorotan Promosi UMKM), urutan teratas
                   katalog, dan tombol Chat WA cepat di kartu utama.
                 </p>
               </div>
-              <div className="py-3 flex items-center justify-between gap-4">
-                <p className="text-xs text-[#475569]">
+              <div className="py-2.5 flex items-center justify-between gap-4">
+                <p className="text-xs text-[#475569] leading-snug">
                   Developer pengelola CISAGA HUB? Kelola status dan data UMKM di Panel Admin.
                 </p>
                 <button
@@ -136,11 +136,11 @@ export function PartnerRegistrationSection({
           </div>
 
           {/* Free Registration Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
-            <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2744] mb-1">
+          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2744] leading-tight mb-1">
               Formulir Daftarkan UMKM Reguler (Free)
             </h3>
-            <p className="text-xs sm:text-sm text-[#475569] mb-4">
+            <p className="text-xs sm:text-sm text-[#475569] leading-snug mb-3">
               Daftarkan usaha Anda tanpa biaya. Data akan masuk ke antrean verifikasi Admin
               CISAGA HUB Kecamatan Cisaga.
             </p>
@@ -149,7 +149,7 @@ export function PartnerRegistrationSection({
               <div
                 role="status"
                 data-testid="partner-success-banner"
-                className="mb-4 p-3.5 bg-[#047857]/5 border border-[#047857]/30 rounded-lg flex items-start gap-3"
+                className="mb-3 p-3 bg-[#047857]/5 border border-[#047857]/30 rounded-lg flex items-start gap-2.5"
               >
                 <CheckCircle2
                   className="w-5 h-5 text-[#047857] shrink-0 mt-0.5"
@@ -172,13 +172,13 @@ export function PartnerRegistrationSection({
             {submitError && (
               <div
                 role="alert"
-                className="mb-6 p-4 bg-[#B91C1C]/5 border border-[#B91C1C]/30 rounded-lg text-sm text-[#B91C1C]"
+                className="mb-3 p-3 bg-[#B91C1C]/5 border border-[#B91C1C]/30 rounded-lg text-sm text-[#B91C1C]"
               >
                 {submitError}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} noValidate className="space-y-3">
+            <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label
@@ -287,7 +287,7 @@ export function PartnerRegistrationSection({
                 <div>
                   <label
                     htmlFor="partner-whatsapp"
-                    className="block text-xs font-semibold text-[#0F2744] mb-1.5"
+                    className="block text-xs font-semibold text-[#0F2744] mb-1"
                   >
                     Nomor WhatsApp Aktif
                   </label>
@@ -300,7 +300,7 @@ export function PartnerRegistrationSection({
                       if (errors.whatsapp) setErrors({ ...errors, whatsapp: undefined });
                     }}
                     placeholder="081234567890"
-                    className="w-full px-3.5 py-2.5 text-sm font-mono bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
+                    className="w-full px-3 py-2 text-sm font-mono bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
                   />
                   {errors.whatsapp && (
                     <p className="text-xs text-[#B91C1C] mt-1">{errors.whatsapp}</p>
@@ -310,7 +310,7 @@ export function PartnerRegistrationSection({
                 <div>
                   <label
                     htmlFor="partner-signature"
-                    className="block text-xs font-semibold text-[#0F2744] mb-1.5"
+                    className="block text-xs font-semibold text-[#0F2744] mb-1"
                   >
                     Produk Unggulan
                   </label>
@@ -325,7 +325,7 @@ export function PartnerRegistrationSection({
                       }
                     }}
                     placeholder="Ranginang Ketan"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
+                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
                   />
                   {errors.signatureProduct && (
                     <p className="text-xs text-[#B91C1C] mt-1">{errors.signatureProduct}</p>
@@ -335,7 +335,7 @@ export function PartnerRegistrationSection({
                 <div>
                   <label
                     htmlFor="partner-price"
-                    className="block text-xs font-semibold text-[#0F2744] mb-1.5"
+                    className="block text-xs font-semibold text-[#0F2744] mb-1"
                   >
                     Kisaran Harga (Rp) <span className="font-normal text-[#64748B]">(Opsional)</span>
                   </label>
@@ -352,7 +352,7 @@ export function PartnerRegistrationSection({
                       }
                     }}
                     placeholder="Opsional"
-                    className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
+                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F2744] focus:outline-none focus:bg-white focus:border-[#0F2744] focus:ring-1 focus:ring-[#0F2744]"
                   />
                   {errors.estimatedPrice && (
                     <p className="text-xs text-[#B91C1C] mt-1">{errors.estimatedPrice}</p>
@@ -360,11 +360,11 @@ export function PartnerRegistrationSection({
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {isSubmitting ? 'Mengirim...' : 'Daftar UMKM Free'}
                 </button>

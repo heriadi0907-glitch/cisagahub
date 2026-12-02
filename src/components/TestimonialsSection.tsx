@@ -33,20 +33,20 @@ export function TestimonialsSection({
       <section
         id="testimoni"
         data-testid="testimonials-section"
-        className="py-12 sm:py-16 bg-[#F8FAFC] min-h-[60vh]"
+        className="py-5 sm:py-6 bg-[#F8FAFC]"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 max-w-xl mx-auto text-center space-y-3">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 max-w-xl mx-auto text-center space-y-2.5">
             <MessageSquareQuote className="w-9 h-9 text-[#94A3B8] mx-auto" aria-hidden="true" />
-            <h1 className="font-display text-2xl font-bold text-[#0F2744]">
+            <h1 className="font-display text-2xl font-bold text-[#0F2744] leading-tight">
               Testimoni Pelanggan UMKM Cisaga
             </h1>
-            <p className="text-sm text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#475569] leading-snug">
               Belum ada testimoni terkurasi yang ditayangkan saat ini. Jelajahi katalog UMKM aktif
               untuk melihat produk dan profil pelaku usaha di Kecamatan Cisaga.
             </p>
             {onExploreCatalog && (
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <button
                   type="button"
                   onClick={onExploreCatalog}
@@ -66,10 +66,10 @@ export function TestimonialsSection({
     <section
       id="testimoni"
       data-testid="testimonials-section"
-      className="scroll-mt-14 py-7 sm:py-9 bg-[#F8FAFC] border-b border-[#E2E8F0]"
+      className="scroll-mt-14 py-5 sm:py-6 bg-[#F8FAFC] border-b border-[#E2E8F0]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="max-w-[60ch]">
             <p className="text-xs font-semibold tracking-wide text-[#C2410C] mb-1">
               Testimoni Pelanggan · Social Proof UMKM Cisaga
@@ -77,24 +77,24 @@ export function TestimonialsSection({
             <ScrollRevealHeading
               as="h2"
               text="Apa Kata Pembeli Tentang UMKM Terdaftar"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-snug mb-1.5"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight mb-1"
             />
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#475569] leading-snug">
               Pengalaman nyata pelanggan, instansi, dan mitra reseller yang telah bertransaksi
               langsung dengan pelaku usaha lokal Kecamatan Cisaga.
             </p>
           </div>
 
-          <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 flex items-center gap-3.5 shrink-0">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-2.5 flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-lg bg-[#EA580C]/10 text-[#EA580C] flex items-center justify-center shrink-0">
               <Star className="w-4 h-4 fill-[#EA580C]" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-mono tabular-nums text-xl font-bold text-[#0F2744]">
+              <p className="font-mono tabular-nums text-xl font-bold text-[#0F2744] leading-none">
                 {stats.averageRating.toFixed(1)}{' '}
                 <span className="text-xs font-normal text-[#64748B]">/ 5.0</span>
               </p>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#475569] mt-0.5">
                 Berdasarkan{' '}
                 <span className="font-semibold text-[#0F2744]">{stats.publishedCount}</span>{' '}
                 ulasan terkurasi
@@ -103,14 +103,22 @@ export function TestimonialsSection({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div
+          className={`grid gap-4 ${
+            published.length === 1
+              ? 'grid-cols-1 max-w-xl'
+              : published.length === 2
+                ? 'grid-cols-1 md:grid-cols-2'
+                : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
           {published.map((item) => (
             <article
               key={item.id}
               data-testid={`testimonial-card-${item.id}`}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+              className="bg-white border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-3"
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div
                     className="inline-flex items-center gap-1"
@@ -134,12 +142,12 @@ export function TestimonialsSection({
                   />
                 </div>
 
-                <p className="text-sm sm:text-[15px] text-[#0F2744] leading-relaxed">
+                <p className="text-sm text-[#0F2744] leading-snug">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="space-y-3 pt-2.5 border-t border-[#E2E8F0]">
+              <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3 py-2 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">UMKM Diulas</p>

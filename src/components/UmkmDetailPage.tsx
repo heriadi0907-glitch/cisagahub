@@ -62,19 +62,16 @@ export function UmkmDetailPage({
 
   if (!isLoaded) {
     return (
-      <section
-        data-testid="umkm-detail-loading"
-        className="py-10 sm:py-14 bg-[#F8FAFC] min-h-[60vh]"
-      >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+      <section data-testid="umkm-detail-loading" className="py-5 sm:py-6 bg-[#F8FAFC]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
           <div className="h-9 w-44 rounded-lg bg-[#E2E8F0] animate-pulse" />
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-6 aspect-[4/3] rounded-xl bg-[#F1F5F9] animate-pulse" />
-            <div className="lg:col-span-6 space-y-4">
+            <div className="lg:col-span-6 space-y-3">
               <div className="h-4 w-48 rounded bg-[#E2E8F0] animate-pulse" />
               <div className="h-8 w-3/4 rounded bg-[#E2E8F0] animate-pulse" />
-              <div className="h-24 w-full rounded bg-[#F1F5F9] animate-pulse" />
-              <div className="h-12 w-full rounded-lg bg-[#E2E8F0] animate-pulse" />
+              <div className="h-20 w-full rounded bg-[#F1F5F9] animate-pulse" />
+              <div className="h-11 w-full rounded-lg bg-[#E2E8F0] animate-pulse" />
             </div>
           </div>
         </div>
@@ -84,17 +81,14 @@ export function UmkmDetailPage({
 
   if (!listing) {
     return (
-      <section
-        data-testid="umkm-detail-not-found"
-        className="py-12 sm:py-16 bg-[#F8FAFC] min-h-[60vh]"
-      >
+      <section data-testid="umkm-detail-not-found" className="py-6 sm:py-8 bg-[#F8FAFC]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 max-w-xl mx-auto text-center space-y-4">
-            <Store className="w-10 h-10 text-[#94A3B8] mx-auto" aria-hidden="true" />
-            <h1 className="font-display text-2xl font-bold text-[#0F2744]">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 max-w-xl mx-auto text-center space-y-3">
+            <Store className="w-9 h-9 text-[#94A3B8] mx-auto" aria-hidden="true" />
+            <h1 className="font-display text-2xl font-bold text-[#0F2744] leading-tight">
               Halaman UMKM Tidak Ditemukan
             </h1>
-            <p className="text-sm text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#475569] leading-snug">
               Etalase UMKM dengan kode <span className="font-mono text-[#0F2744]">{listingId}</span>{' '}
               tidak tersedia atau sedang tidak aktif di CISAGA HUB.
             </p>
@@ -130,11 +124,11 @@ export function UmkmDetailPage({
     <section
       data-testid="umkm-detail-page"
       aria-labelledby="umkm-detail-title"
-      className="py-7 sm:py-10 bg-[#F8FAFC] min-h-[70vh]"
+      className="py-5 sm:py-6 bg-[#F8FAFC]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
         {/* Top Breadcrumb & Back Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
           <button
             type="button"
             onClick={onBackToCatalog}
@@ -207,25 +201,29 @@ export function UmkmDetailPage({
             )}
 
             {/* Business Identity Facts */}
-            <div className="p-5 sm:p-6 border-t border-[#E2E8F0] grid grid-cols-2 gap-4 text-xs mt-auto bg-[#F8FAFC]">
+            <div className="p-4 sm:p-5 border-t border-[#E2E8F0] grid grid-cols-2 gap-3 text-xs mt-auto bg-[#F8FAFC]">
               <div>
                 <p className="text-[#64748B] font-medium">Nama Usaha</p>
-                <p className="text-sm font-semibold text-[#0F2744] mt-0.5">{listing.businessName}</p>
+                <p className="text-sm font-semibold text-[#0F2744] leading-snug mt-0.5">
+                  {listing.businessName}
+                </p>
               </div>
               <div>
                 <p className="text-[#64748B] font-medium">Pemilik / Pengelola</p>
-                <p className="text-sm font-semibold text-[#0F2744] mt-0.5">{listing.ownerName}</p>
+                <p className="text-sm font-semibold text-[#0F2744] leading-snug mt-0.5">
+                  {listing.ownerName}
+                </p>
               </div>
               <div>
                 <p className="text-[#64748B] font-medium">Desa Asal</p>
-                <p className="text-sm font-semibold text-[#0F2744] mt-0.5 inline-flex items-center gap-1">
+                <p className="text-sm font-semibold text-[#0F2744] leading-snug mt-0.5 inline-flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-[#EA580C] shrink-0" aria-hidden="true" />
                   <span>{listing.village}</span>
                 </p>
               </div>
               <div>
                 <p className="text-[#64748B] font-medium">Kontak WhatsApp</p>
-                <p className="font-mono tabular-nums text-sm font-semibold text-[#0F2744] mt-0.5">
+                <p className="font-mono tabular-nums text-sm font-semibold text-[#0F2744] leading-snug mt-0.5">
                   {listing.whatsapp}
                 </p>
               </div>
@@ -233,10 +231,10 @@ export function UmkmDetailPage({
           </div>
 
           {/* Right Info, Menu/Variants & Actions Column */}
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-7">
-            <div className="space-y-5">
+          <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-3.5">
               <div>
-                <div className="text-xs text-[#475569] flex flex-wrap items-center gap-1.5 mb-2">
+                <div className="text-xs text-[#475569] flex flex-wrap items-center gap-1.5 mb-1">
                   <span
                     className={
                       listing.tier === 'premium'
@@ -257,19 +255,19 @@ export function UmkmDetailPage({
                   id="umkm-detail-title"
                   text={listing.productName}
                   start="top 98%"
-                  className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] leading-snug mb-1.5"
+                  className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] leading-tight mb-1"
                 />
-                <p className="text-xs sm:text-sm font-medium text-[#475569]">
+                <p className="text-xs sm:text-sm font-medium text-[#475569] leading-snug">
                   {listing.businessName} · Dikelola oleh {listing.ownerName}
                 </p>
               </div>
 
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl flex flex-wrap items-baseline justify-between gap-3">
+              <div className="p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl flex flex-wrap items-baseline justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-medium text-[#64748B]">
                     {activeLabel || 'Harga Produk / Layanan'}
                   </p>
-                  <p className="font-mono tabular-nums text-2xl font-bold text-[#0F2744] mt-0.5">
+                  <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-[#0F2744] leading-tight mt-0.5">
                     {formatUmkmPriceDisplay(activePrice, 'Harga Menyesuaikan')}
                   </p>
                 </div>
@@ -279,10 +277,10 @@ export function UmkmDetailPage({
               </div>
 
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-[#64748B] mb-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-[#64748B] mb-1">
                   Profil &amp; Deskripsi Usaha
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed whitespace-pre-line">
+                <p className="text-sm text-[#334155] leading-snug whitespace-pre-line">
                   {listing.fullDescription || listing.shortDescription}
                 </p>
               </div>
@@ -290,9 +288,9 @@ export function UmkmDetailPage({
               {showSocialLinks && listing.socialLinks && (
                 <div
                   data-testid="umkm-detail-social-links"
-                  className="pt-4 border-t border-[#E2E8F0]"
+                  className="pt-3 border-t border-[#E2E8F0]"
                 >
-                  <p className="text-xs font-semibold text-[#0F2744] mb-2.5">
+                  <p className="text-xs font-semibold text-[#0F2744] mb-2">
                     Media Sosial &amp; Tautan Resmi UMKM
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -306,7 +304,7 @@ export function UmkmDetailPage({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Buka ${SOCIAL_LABELS[platform]} ${listing.businessName}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F2744] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0F2744] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg transition-colors"
                         >
                           <Globe className="w-3.5 h-3.5 text-[#C2410C]" aria-hidden="true" />
                           <span>{SOCIAL_LABELS[platform]}</span>
@@ -319,11 +317,11 @@ export function UmkmDetailPage({
               )}
 
               {listing.variants.length > 0 && (
-                <div className="pt-4 border-t border-[#E2E8F0]">
-                  <p className="text-xs font-semibold text-[#0F2744] mb-2.5">
+                <div className="pt-3 border-t border-[#E2E8F0]">
+                  <p className="text-xs font-semibold text-[#0F2744] mb-2">
                     Daftar Menu, Produk &amp; Layanan ({listing.variants.length})
                   </p>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     {listing.variants.map((variant) => {
                       const isSelected = variant.id === activeVariantId;
                       return (

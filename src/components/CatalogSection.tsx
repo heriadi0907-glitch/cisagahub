@@ -178,27 +178,27 @@ export function CatalogSection({
       : undefined;
 
   return (
-    <section id="katalog" className="scroll-mt-14 py-7 sm:py-9 bg-[#F8FAFC]">
+    <section id="katalog" className="scroll-mt-14 py-5 sm:py-6 bg-[#F8FAFC]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 mb-3.5">
           <div>
-            <p className="text-xs font-semibold text-[#C2410C] mb-1">
+            <p className="text-xs font-semibold text-[#C2410C] mb-0.5">
               Katalog Produk &amp; Kategori UMKM · CISAGA HUB
             </p>
             <ScrollRevealHeading
               as="h2"
               text="Semua UMKM & Produk Unggulan Cisaga"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight leading-tight"
             />
           </div>
-          <p className="text-sm text-[#475569] tabular-nums">
+          <p className="text-xs sm:text-sm text-[#475569] tabular-nums">
             Menampilkan <span className="font-semibold text-[#0F2744]">{listings.length}</span> dari{' '}
             {totalActiveCount} etalase aktif
           </p>
         </div>
 
         {/* Interactive Filter & Instant Search Bar */}
-        <div className="pb-4 mb-5 border-b border-[#E2E8F0] space-y-2.5">
+        <div className="pb-3 mb-4 border-b border-[#E2E8F0] space-y-2">
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
               <div
@@ -600,7 +600,17 @@ export function CatalogSection({
         ) : (
           <div
             data-testid="product-grid"
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5"
+            className={`grid gap-3 sm:gap-3.5 ${
+              listings.length === 1
+                ? 'grid-cols-1 max-w-md'
+                : listings.length === 2
+                  ? 'grid-cols-1 sm:grid-cols-2'
+                  : listings.length === 3
+                    ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                    : listings.length === 4
+                      ? 'grid-cols-2 md:grid-cols-4'
+                      : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+            }`}
           >
             {listings.map((listing) => {
               const startingPrice = getStartingPrice(listing);
@@ -613,7 +623,7 @@ export function CatalogSection({
                   data-testid={`product-card-${listing.id}`}
                   className="group bg-white border border-[#E2E8F0] rounded-lg overflow-hidden flex flex-col transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#CBD5E1]"
                 >
-                  <div className="aspect-[4/3] bg-[#F1F5F9] overflow-hidden border-b border-[#E2E8F0]">
+                  <div className="aspect-[16/10] bg-[#F1F5F9] overflow-hidden border-b border-[#E2E8F0]">
                     <ProductImage
                       src={listing.image}
                       alt={listing.productName}
@@ -622,8 +632,8 @@ export function CatalogSection({
                     />
                   </div>
 
-                  <div className="p-3 sm:p-3.5 flex-1 flex flex-col">
-                    <div className="flex items-center gap-1 text-[11px] leading-tight text-[#475569] mb-1.5 min-w-0">
+                  <div className="p-3 flex-1 flex flex-col">
+                    <div className="flex items-center gap-1 text-[11px] leading-tight text-[#475569] mb-1 min-w-0">
                       <span
                         className={`shrink-0 ${
                           isPremium
@@ -647,20 +657,20 @@ export function CatalogSection({
                       </span>
                     </div>
 
-                    <h3 className="text-[13px] sm:text-sm font-semibold text-[#0F2744] leading-snug line-clamp-2 mb-1">
+                    <h3 className="text-[13px] sm:text-sm font-semibold text-[#0F2744] leading-tight line-clamp-2 mb-0.5">
                       <HighlightedText text={listing.productName} query={trimmedQuery} />
                     </h3>
-                    <p className="text-[11px] text-[#475569] truncate mb-2">
+                    <p className="text-[11px] text-[#475569] leading-tight truncate mb-1.5">
                       <HighlightedText text={listing.businessName} query={trimmedQuery} />
                       {listing.variants.length > 1
                         ? ` · ${listing.variants.length} Menu`
                         : ''}
                     </p>
-                    <p className="text-xs text-[#475569] leading-relaxed line-clamp-2 mb-3 flex-1">
+                    <p className="text-xs text-[#475569] leading-snug line-clamp-2 mb-2.5 flex-1">
                       <HighlightedText text={listing.shortDescription} query={trimmedQuery} />
                     </p>
 
-                    <div className="pt-2.5 border-t border-[#E2E8F0] space-y-2">
+                    <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-[11px] text-[#475569]">
                           {startingPrice > 0 ? 'Mulai' : 'Harga'}
