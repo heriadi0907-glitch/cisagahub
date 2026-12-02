@@ -7,6 +7,7 @@ import { ScrollRevealHeading } from './ScrollRevealHeading';
 interface TestimonialsSectionProps {
   testimonials: CustomerTestimonial[];
   onSelectUmkmById?: (umkmId: string) => void;
+  onExploreCatalog?: () => void;
 }
 
 function getInitials(name: string): string {
@@ -19,6 +20,7 @@ function getInitials(name: string): string {
 export function TestimonialsSection({
   testimonials,
   onSelectUmkmById,
+  onExploreCatalog,
 }: TestimonialsSectionProps) {
   const published = useMemo(
     () => testimonials.filter((item) => item.isPublished),
@@ -27,7 +29,37 @@ export function TestimonialsSection({
   const stats = useMemo(() => getTestimonialStats(published), [published]);
 
   if (published.length === 0) {
-    return null;
+    return (
+      <section
+        id="testimoni"
+        data-testid="testimonials-section"
+        className="py-12 sm:py-16 bg-[#F8FAFC] min-h-[60vh]"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 max-w-xl mx-auto text-center space-y-3">
+            <MessageSquareQuote className="w-9 h-9 text-[#94A3B8] mx-auto" aria-hidden="true" />
+            <h1 className="font-display text-2xl font-bold text-[#0F2744]">
+              Testimoni Pelanggan UMKM Cisaga
+            </h1>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              Belum ada testimoni terkurasi yang ditayangkan saat ini. Jelajahi katalog UMKM aktif
+              untuk melihat produk dan profil pelaku usaha di Kecamatan Cisaga.
+            </p>
+            {onExploreCatalog && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={onExploreCatalog}
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2744] hover:bg-[#0B1E36] rounded-lg transition-colors cursor-pointer"
+                >
+                  Lihat Katalog UMKM
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
   }
 
   return (

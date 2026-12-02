@@ -1,11 +1,25 @@
+import { buildAppPath, type AppRoute } from '../utils/appRoutes';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
-  onNavigatePublic: (hash?: string) => void;
-  onOpenAdmin: () => void;
+  onNavigateRoute: (route: AppRoute) => void;
 }
 
-export function Footer({ onNavigatePublic, onOpenAdmin }: FooterProps) {
+const FOOTER_LINKS: Array<{ label: string; route: AppRoute }> = [
+  { label: 'Beranda', route: { page: 'beranda' } },
+  { label: 'Tentang CISAGA HUB', route: { page: 'tentang' } },
+  { label: 'Promosi UMKM Premium', route: { page: 'umkm-premium' } },
+  { label: 'Katalog Produk', route: { page: 'katalog' } },
+  { label: 'Direktori Desa', route: { page: 'direktori' } },
+  { label: 'Jelajah Cisaga', route: { page: 'jelajah' } },
+  { label: 'Testimoni Pelanggan', route: { page: 'testimoni' } },
+  { label: 'Daftarkan UMKM', route: { page: 'daftar-mitra' } },
+  { label: 'Layanan Website (Heriadi Digital Creative)', route: { page: 'layanan-website' } },
+  { label: 'Hubungi Saya', route: { page: 'hubungi' } },
+  { label: 'Panel Admin Developer', route: { page: 'admin' } },
+];
+
+export function Footer({ onNavigateRoute }: FooterProps) {
   return (
     <footer id="kontak" className="bg-white border-t border-[#E2E8F0] py-7">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -35,123 +49,20 @@ export function Footer({ onNavigatePublic, onOpenAdmin }: FooterProps) {
           <div className="md:col-span-3">
             <p className="text-xs font-semibold text-[#0F2744] mb-2">Navigasi Ekosistem</p>
             <ul className="space-y-1.5 text-xs sm:text-sm text-[#475569]">
-              <li>
-                <a
-                  href="#tentang"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#tentang');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Tentang CISAGA HUB
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#umkm-premium"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#umkm-premium');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Promosi UMKM Premium
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#katalog"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#katalog');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Katalog Produk
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#sebaran-desa"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#sebaran-desa');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Direktori Desa
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#jelajah-cisaga"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#jelajah-cisaga');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Jelajah Cisaga
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#testimoni"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#testimoni');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Testimoni Pelanggan
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#daftar-mitra"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#daftar-mitra');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Daftarkan UMKM
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#layanan-website"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#layanan-website');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Layanan Website (Heriadi Digital Creative)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#hubungi-kami"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePublic('#hubungi-kami');
-                  }}
-                  className="hover:text-[#0F2744] transition-colors"
-                >
-                  Hubungi Saya
-                </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="hover:text-[#0F2744] transition-colors cursor-pointer"
-                >
-                  Panel Admin Developer
-                </button>
-              </li>
+              {FOOTER_LINKS.map((item) => (
+                <li key={item.route.page}>
+                  <a
+                    href={buildAppPath(item.route)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute(item.route);
+                    }}
+                    className="hover:text-[#0F2744] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

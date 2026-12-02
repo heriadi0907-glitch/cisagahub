@@ -35,6 +35,7 @@ interface CatalogSectionProps {
   onResetAll: () => void;
   onSelectListing: (listing: UmkmListing) => void;
   onToggleSave: (listing: UmkmListing) => void;
+  onRegisterFreeUmkm: () => void;
 }
 
 const CATEGORIES: ProductCategory[] = ['Semua', 'Kuliner', 'Kerajinan', 'Agribisnis', 'Busana'];
@@ -79,6 +80,7 @@ export function CatalogSection({
   onResetAll,
   onSelectListing,
   onToggleSave,
+  onRegisterFreeUmkm,
 }: CatalogSectionProps) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [activeOptionIndex, setActiveOptionIndex] = useState(-1);
@@ -555,7 +557,11 @@ export function CatalogSection({
                 mendaftar gratis atau admin dapat menambahkan UMKM melalui Portal Admin.
               </p>
               <a
-                href="#daftar-mitra"
+                href="/daftar-mitra"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onRegisterFreeUmkm();
+                }}
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors"
               >
                 Daftarkan UMKM Free

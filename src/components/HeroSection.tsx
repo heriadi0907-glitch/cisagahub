@@ -16,6 +16,7 @@ interface HeroSectionProps {
   villages: VillageInfo[];
   listings: UmkmListing[];
   onSelectListing: (listing: UmkmListing) => void;
+  onExplorePremium: () => void;
   onRegisterFreeUmkm: () => void;
 }
 
@@ -28,6 +29,7 @@ export function HeroSection({
   villages,
   listings,
   onSelectListing,
+  onExplorePremium,
   onRegisterFreeUmkm,
 }: HeroSectionProps) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -132,14 +134,22 @@ export function HeroSection({
             </p>
             <div className="flex flex-wrap items-center gap-5">
               <a
-                href="#umkm-premium"
+                href="/umkm-premium"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onExplorePremium();
+                }}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA580C]"
               >
                 <span>Jelajahi UMKM Premium</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
               <a
-                href="#daftar-mitra"
+                href="/daftar-mitra"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onRegisterFreeUmkm();
+                }}
                 className="inline-flex items-center py-2 text-sm font-semibold text-[#0F2744] hover:text-[#EA580C] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 Daftarkan UMKM Free

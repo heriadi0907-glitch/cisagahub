@@ -47,6 +47,7 @@ export function ScrollRevealHeading({
     }
 
     let hasRevealed = false;
+    let rafId = 0;
 
     const ctx = gsap.context(() => {
       gsap.set(wordNodes, { yPercent: 115, opacity: 0 });
@@ -64,6 +65,12 @@ export function ScrollRevealHeading({
         });
       };
 
+      const checkInViewNow = () => {
+        const rect = el.getBoundingClientRect();
+        const threshold = window.innerHeight * 0.96;
+        return rect.top <= threshold && rect.bottom >= 0;
+      };
+
       const st = ScrollTrigger.create({
         trigger: el,
         start,
@@ -77,20 +84,29 @@ export function ScrollRevealHeading({
           self.kill();
         },
         onRefresh: (self) => {
-          if (self.progress > 0) {
+          if (self.progress > 0 || checkInViewNow()) {
             playReveal();
             self.kill();
           }
         },
       });
 
-      if (st.progress > 0 || st.isActive) {
+      if (st.progress > 0 || st.isActive || checkInViewNow()) {
         playReveal();
         st.kill();
+      } else {
+        rafId = window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          if (checkInViewNow()) {
+            playReveal();
+            st.kill();
+          }
+        });
       }
     }, el);
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [words, staggerSeconds, start]);

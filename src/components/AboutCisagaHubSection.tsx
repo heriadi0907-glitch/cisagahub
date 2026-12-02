@@ -129,7 +129,11 @@ const BRAND_IDENTITY_ROWS = [
   { label: 'Nilai Utama', value: 'Konektivitas, inovasi, pemberdayaan, kolaborasi' },
 ];
 
-export function AboutCisagaHubSection() {
+interface AboutCisagaHubSectionProps {
+  onOpenLayananWebsite: () => void;
+}
+
+export function AboutCisagaHubSection({ onOpenLayananWebsite }: AboutCisagaHubSectionProps) {
   return (
     <section
       id="tentang"
@@ -429,7 +433,11 @@ export function AboutCisagaHubSection() {
               </p>
               <div className="pt-1">
                 <a
-                  href="#layanan-website"
+                  href="/layanan-website"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenLayananWebsite();
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C2410C] hover:text-[#0F2744] hover:underline underline-offset-4 transition-colors"
                 >
                   <span>Lihat Layanan &amp; Paket Website Heriadi Digital Creative &rarr;</span>

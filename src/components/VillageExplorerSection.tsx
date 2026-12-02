@@ -8,12 +8,14 @@ interface VillageExplorerSectionProps {
   villages: VillageInfo[];
   listings: UmkmListing[];
   onFilterByVillage: (villageName: string) => void;
+  onSelectListing?: (listing: UmkmListing) => void;
 }
 
 export function VillageExplorerSection({
   villages,
   listings,
   onFilterByVillage,
+  onSelectListing,
 }: VillageExplorerSectionProps) {
   const [selectedVillageName, setSelectedVillageName] = useState<string>(villages[0].name);
 
@@ -140,9 +142,19 @@ export function VillageExplorerSection({
                       className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0F2744]">
-                          {item.businessName}
-                        </p>
+                        {onSelectListing ? (
+                          <button
+                            type="button"
+                            onClick={() => onSelectListing(item)}
+                            className="text-left text-sm font-semibold text-[#0F2744] hover:text-[#EA580C] hover:underline cursor-pointer"
+                          >
+                            {item.businessName}
+                          </button>
+                        ) : (
+                          <p className="text-sm font-semibold text-[#0F2744]">
+                            {item.businessName}
+                          </p>
+                        )}
                         <p className="text-xs text-[#475569]">
                           {item.ownerName} · {item.category} · {item.productName}
                         </p>

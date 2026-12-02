@@ -1,35 +1,85 @@
 import { ArrowLeft, Bookmark, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
+import { buildAppPath, type AppPage, type AppRoute } from '../utils/appRoutes';
 import { BrandLogo } from './BrandLogo';
 
 export type AppView = 'public' | 'admin';
 
 interface NavbarProps {
-  activeView: AppView;
+  currentPage: AppPage;
   savedCount: number;
-  onNavigatePublic: (hash?: string) => void;
-  onOpenAdmin: () => void;
-  onOpenSaved: () => void;
+  onNavigateRoute: (route: AppRoute) => void;
 }
 
-export function Navbar({
-  activeView,
-  savedCount,
-  onNavigatePublic,
-  onOpenAdmin,
-  onOpenSaved,
-}: NavbarProps) {
+interface NavItemConfig {
+  label: string;
+  mobileLabel: string;
+  route: AppRoute;
+  matchPages: AppPage[];
+}
+
+const NAV_ITEMS: NavItemConfig[] = [
+  {
+    label: 'Beranda',
+    mobileLabel: 'Beranda',
+    route: { page: 'beranda' },
+    matchPages: ['beranda'],
+  },
+  {
+    label: 'Katalog',
+    mobileLabel: 'Katalog Produk',
+    route: { page: 'katalog' },
+    matchPages: ['katalog', 'umkm-detail', 'umkm-premium'],
+  },
+  {
+    label: 'Direktori',
+    mobileLabel: 'Direktori Desa',
+    route: { page: 'direktori' },
+    matchPages: ['direktori'],
+  },
+  {
+    label: 'Jelajah Cisaga',
+    mobileLabel: 'Jelajah Cisaga',
+    route: { page: 'jelajah' },
+    matchPages: ['jelajah', 'jelajah-detail'],
+  },
+  {
+    label: 'Daftarkan UMKM',
+    mobileLabel: 'Daftarkan UMKM',
+    route: { page: 'daftar-mitra' },
+    matchPages: ['daftar-mitra'],
+  },
+  {
+    label: 'Hubungi Saya',
+    mobileLabel: 'Hubungi Saya',
+    route: { page: 'hubungi' },
+    matchPages: ['hubungi'],
+  },
+  {
+    label: 'Tentang',
+    mobileLabel: 'Tentang CISAGA HUB',
+    route: { page: 'tentang' },
+    matchPages: ['tentang'],
+  },
+];
+
+export function Navbar({ currentPage, savedCount, onNavigateRoute }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleLinkClick = (route: AppRoute) => {
+    setMobileMenuOpen(false);
+    onNavigateRoute(route);
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single-element brand wordmark & logo */}
         <a
-          href="#beranda"
+          href={buildAppPath({ page: 'beranda' })}
           onClick={(e) => {
             e.preventDefault();
-            onNavigatePublic('#beranda');
+            handleLinkClick({ page: 'beranda' });
           }}
           aria-label="CISAGA HUB Beranda"
           className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
@@ -42,118 +92,71 @@ export function Navbar({
           aria-label="Navigasi utama"
           className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-[#475569]"
         >
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.matchPages.includes(currentPage);
+            return (
+              <a
+                key={item.route.page}
+                href={buildAppPath(item.route)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(item.route);
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded ${
+                  isActive
+                    ? 'text-[#0F2744] font-semibold underline underline-offset-4 decoration-[#EA580C]'
+                    : 'hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+
           <a
-            href="#beranda"
+            href={buildAppPath({ page: 'admin' })}
             onClick={(e) => {
               e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#beranda');
+              handleLinkClick({ page: 'admin' });
             }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Beranda
-          </a>
-          <a
-            href="#katalog"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#katalog');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Katalog
-          </a>
-          <a
-            href="#sebaran-desa"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#sebaran-desa');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Direktori
-          </a>
-          <a
-            href="#jelajah-cisaga"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#jelajah-cisaga');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Jelajah Cisaga
-          </a>
-          <a
-            href="#daftar-mitra"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#daftar-mitra');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Daftarkan UMKM
-          </a>
-          <a
-            href="#hubungi-kami"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#hubungi-kami');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Hubungi Saya
-          </a>
-          <a
-            href="#tentang"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#tentang');
-            }}
-            className="hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C] transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded"
-          >
-            Tentang
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAdmin();
-            }}
-            aria-current={activeView === 'admin' ? 'page' : undefined}
+            aria-current={currentPage === 'admin' ? 'page' : undefined}
             className={`inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 py-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] rounded ${
-              activeView === 'admin'
+              currentPage === 'admin'
                 ? 'text-[#0F2744] font-semibold underline underline-offset-4 decoration-[#EA580C]'
                 : 'hover:text-[#0F2744] hover:underline underline-offset-4 decoration-[#EA580C]'
             }`}
           >
             <ShieldCheck className="w-4 h-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
             <span>Panel Admin</span>
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: 1 primary action button (+ mobile menu button) */}
         <div className="flex items-center gap-2 shrink-0">
-          {activeView === 'admin' ? (
+          {currentPage === 'admin' ? (
             <button
               type="button"
-              onClick={() => onNavigatePublic('#beranda')}
+              onClick={() => handleLinkClick({ page: 'beranda' })}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0F2744] hover:bg-[#0B1E36] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F2744]"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Lihat Etalase</span>
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={onOpenSaved}
-              aria-label={`Buka daftar UMKM tersimpan, ${savedCount} item`}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0F2744] hover:bg-[#0B1E36] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F2744]"
+            <a
+              href={buildAppPath({ page: 'tersimpan' })}
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick({ page: 'tersimpan' });
+              }}
+              aria-current={currentPage === 'tersimpan' ? 'page' : undefined}
+              aria-label={`Buka halaman daftar UMKM tersimpan, ${savedCount} item`}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F2744] ${
+                currentPage === 'tersimpan'
+                  ? 'bg-[#C2410C]'
+                  : 'bg-[#0F2744] hover:bg-[#0B1E36]'
+              }`}
             >
               <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Tersimpan</span>
@@ -163,7 +166,7 @@ export function Navbar({
               >
                 {savedCount}
               </span>
-            </button>
+            </a>
           )}
 
           <button
@@ -188,93 +191,68 @@ export function Navbar({
           aria-label="Navigasi seluler"
           className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 flex flex-col gap-1"
         >
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.matchPages.includes(currentPage);
+            return (
+              <a
+                key={item.route.page}
+                href={buildAppPath(item.route)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(item.route);
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#0F2744]/8 text-[#0F2744] font-semibold'
+                    : 'text-[#0F2744] hover:bg-[#F1F5F9]'
+                }`}
+              >
+                {item.mobileLabel}
+              </a>
+            );
+          })}
           <a
-            href="#beranda"
+            href={buildAppPath({ page: 'umkm-premium' })}
             onClick={(e) => {
               e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#beranda');
+              handleLinkClick({ page: 'umkm-premium' });
             }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
+            aria-current={currentPage === 'umkm-premium' ? 'page' : undefined}
+            className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+              currentPage === 'umkm-premium'
+                ? 'bg-[#0F2744]/8 text-[#0F2744] font-semibold'
+                : 'text-[#0F2744] hover:bg-[#F1F5F9]'
+            }`}
           >
-            Beranda
+            UMKM Premium
           </a>
           <a
-            href="#katalog"
+            href={buildAppPath({ page: 'layanan-website' })}
             onClick={(e) => {
               e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#katalog');
+              handleLinkClick({ page: 'layanan-website' });
             }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
+            aria-current={currentPage === 'layanan-website' ? 'page' : undefined}
+            className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+              currentPage === 'layanan-website'
+                ? 'bg-[#0F2744]/8 text-[#0F2744] font-semibold'
+                : 'text-[#0F2744] hover:bg-[#F1F5F9]'
+            }`}
           >
-            Katalog Produk
+            Layanan Website
           </a>
           <a
-            href="#sebaran-desa"
+            href={buildAppPath({ page: 'admin' })}
             onClick={(e) => {
               e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#sebaran-desa');
+              handleLinkClick({ page: 'admin' });
             }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
-          >
-            Direktori Desa
-          </a>
-          <a
-            href="#jelajah-cisaga"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#jelajah-cisaga');
-            }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
-          >
-            Jelajah Cisaga
-          </a>
-          <a
-            href="#daftar-mitra"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#daftar-mitra');
-            }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
-          >
-            Daftarkan UMKM
-          </a>
-          <a
-            href="#hubungi-kami"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#hubungi-kami');
-            }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
-          >
-            Hubungi Saya
-          </a>
-          <a
-            href="#tentang"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigatePublic('#tentang');
-            }}
-            className="px-3 py-2.5 text-sm font-medium text-[#0F2744] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap"
-          >
-            Tentang CISAGA HUB
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAdmin();
-            }}
+            aria-current={currentPage === 'admin' ? 'page' : undefined}
             className="text-left px-3 py-2.5 text-sm font-semibold text-[#C2410C] hover:bg-[#F1F5F9] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             Panel Admin
-          </button>
+          </a>
         </nav>
       )}
     </header>
