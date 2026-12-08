@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bookmark, Check, Eye, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, Check, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ProductCategory,
@@ -372,7 +372,7 @@ export function CatalogSection({
                                     <div className="flex items-center justify-between gap-2">
                                       <p className="text-xs sm:text-sm font-semibold text-[#0F2744] truncate">
                                         <HighlightedText
-                                          text={listing.productName}
+                                          text={listing.businessName}
                                           query={trimmedQuery}
                                         />
                                       </p>
@@ -382,7 +382,7 @@ export function CatalogSection({
                                     </div>
                                     <p className="text-[11px] text-[#475569] truncate">
                                       <HighlightedText
-                                        text={listing.businessName}
+                                        text={listing.productName}
                                         query={trimmedQuery}
                                       />
                                       {' · '}
@@ -613,7 +613,6 @@ export function CatalogSection({
             }`}
           >
             {listings.map((listing) => {
-              const startingPrice = getStartingPrice(listing);
               const saved = isListingSaved(savedItems, listing.id);
               const isPremium = listing.tier === 'premium';
 
@@ -626,95 +625,79 @@ export function CatalogSection({
                   <div className="aspect-[16/10] bg-[#F1F5F9] overflow-hidden border-b border-[#E2E8F0]">
                     <ProductImage
                       src={listing.image}
-                      alt={listing.productName}
-                      fallbackTitle={listing.productName}
+                      alt={listing.businessName}
+                      fallbackTitle={listing.businessName}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
 
-                  <div className="p-3 flex-1 flex flex-col">
-                    <div className="flex items-center gap-1 text-[11px] leading-tight text-[#475569] mb-1 min-w-0">
-                      <span
-                        className={`shrink-0 ${
-                          isPremium
-                            ? 'font-semibold text-[#C2410C]'
-                            : 'font-medium text-[#475569]'
-                        }`}
-                      >
-                        {isPremium ? 'Premium' : 'Reguler'}
-                      </span>
-                      <span aria-hidden="true" className="shrink-0">
-                        ·
-                      </span>
-                      <span className="font-semibold text-[#0F2744] shrink-0">
-                        {listing.category}
-                      </span>
-                      <span aria-hidden="true" className="shrink-0">
-                        ·
-                      </span>
-                      <span className="truncate">
-                        <HighlightedText text={listing.village} query={trimmedQuery} />
-                      </span>
-                    </div>
-
-                    <h3 className="text-[13px] sm:text-sm font-semibold text-[#0F2744] leading-tight line-clamp-2 mb-0.5">
-                      <HighlightedText text={listing.productName} query={trimmedQuery} />
-                    </h3>
-                    <p className="text-[11px] text-[#475569] leading-tight truncate mb-1.5">
-                      <HighlightedText text={listing.businessName} query={trimmedQuery} />
-                      {listing.variants.length > 1
-                        ? ` · ${listing.variants.length} Menu`
-                        : ''}
-                    </p>
-                    <p className="text-xs text-[#475569] leading-snug line-clamp-2 mb-2.5 flex-1">
-                      <HighlightedText text={listing.shortDescription} query={trimmedQuery} />
-                    </p>
-
-                    <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[11px] text-[#475569]">
-                          {startingPrice > 0 ? 'Mulai' : 'Harga'}
-                        </span>
-                        <span className="font-mono tabular-nums text-sm font-semibold text-[#0F2744]">
-                          {formatUmkmPriceDisplay(startingPrice)}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => onSelectListing(listing)}
-                          aria-label={`Lihat profil dan detail ${listing.productName}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-[#0F2744] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] rounded-md transition-colors whitespace-nowrap cursor-pointer min-h-[36px]"
-                        >
-                          <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Detail</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onToggleSave(listing)}
-                          aria-pressed={saved}
-                          aria-label={
-                            saved
-                              ? `Hapus ${listing.productName} dari daftar tersimpan`
-                              : `Simpan ${listing.productName} ke daftar minat`
-                          }
-                          className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[36px] ${
-                            saved
-                              ? 'bg-[#0F2744]/10 text-[#0F2744] border border-[#0F2744]/30 hover:bg-[#0F2744]/15'
-                              : 'text-white bg-[#0F2744] hover:bg-[#0B1E36]'
+                  <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1 text-[11px] leading-tight text-[#475569] min-w-0">
+                        <span
+                          className={`shrink-0 ${
+                            isPremium
+                              ? 'font-semibold text-[#C2410C]'
+                              : 'font-medium text-[#475569]'
                           }`}
                         >
-                          {saved ? (
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          )}
-                          <span className="hidden xl:inline">
-                            {saved ? 'Disimpan' : 'Simpan'}
-                          </span>
-                        </button>
+                          {isPremium ? 'Premium' : 'Reguler'}
+                        </span>
+                        <span aria-hidden="true" className="shrink-0">
+                          ·
+                        </span>
+                        <span className="font-semibold text-[#0F2744] shrink-0">
+                          {listing.category}
+                        </span>
+                        <span aria-hidden="true" className="shrink-0">
+                          ·
+                        </span>
+                        <span className="truncate">
+                          <HighlightedText text={listing.village} query={trimmedQuery} />
+                        </span>
                       </div>
+
+                      <h3 className="font-display text-base sm:text-[17px] font-bold text-[#0F2744] leading-tight line-clamp-2">
+                        <HighlightedText text={listing.businessName} query={trimmedQuery} />
+                      </h3>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onSelectListing(listing)}
+                        aria-label={`Kunjungi informasi UMKM ${listing.businessName}`}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2744] hover:bg-[#0B1E36] rounded-md transition-colors whitespace-nowrap cursor-pointer min-h-[38px]"
+                      >
+                        <span>Kunjungi</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onToggleSave(listing)}
+                        aria-pressed={saved}
+                        title={
+                          saved
+                            ? `Hapus ${listing.businessName} dari daftar tersimpan`
+                            : `Simpan ${listing.businessName} ke daftar minat`
+                        }
+                        aria-label={
+                          saved
+                            ? `Hapus ${listing.businessName} dari daftar tersimpan`
+                            : `Simpan ${listing.businessName} ke daftar minat`
+                        }
+                        className={`inline-flex items-center justify-center w-[38px] h-[38px] rounded-md transition-colors shrink-0 cursor-pointer border ${
+                          saved
+                            ? 'bg-[#0F2744]/10 text-[#0F2744] border-[#0F2744]/30 hover:bg-[#0F2744]/15'
+                            : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F2744] hover:bg-[#F1F5F9]'
+                        }`}
+                      >
+                        {saved ? (
+                          <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
                     </div>
                   </div>
                 </article>

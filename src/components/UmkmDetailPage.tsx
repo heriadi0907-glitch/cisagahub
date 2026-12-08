@@ -253,12 +253,12 @@ export function UmkmDetailPage({
                 <ScrollRevealHeading
                   as="h1"
                   id="umkm-detail-title"
-                  text={listing.productName}
+                  text={listing.businessName}
                   start="top 98%"
                   className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744] leading-tight mb-1"
                 />
                 <p className="text-xs sm:text-sm font-medium text-[#475569] leading-snug">
-                  {listing.businessName} · Dikelola oleh {listing.ownerName}
+                  {listing.productName} · Dikelola oleh {listing.ownerName}
                 </p>
               </div>
 

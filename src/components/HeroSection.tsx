@@ -268,7 +268,7 @@ export function HeroSection({
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span>
-                        {activeSlide.listing ? 'Lihat Detail UMKM' : 'Daftarkan UMKM Free'}
+                        {activeSlide.listing ? 'Kunjungi UMKM' : 'Daftarkan UMKM Free'}
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </button>

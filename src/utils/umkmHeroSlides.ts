@@ -69,8 +69,8 @@ export function buildUmkmHeroSlides(listings: UmkmListing[]): UmkmHeroSlide[] {
       indexLabel: String(idx + 1).padStart(2, '0'),
       shortLabel: listing.businessName,
       kicker: `${tierLabel} · ${listing.category} · ${listing.village}`,
-      title: listing.productName,
-      businessMeta: `${listing.businessName} · ${listing.ownerName}`,
+      title: listing.businessName,
+      businessMeta: `${listing.productName} · ${listing.ownerName}`,
       description: listing.shortDescription,
       priceText:
         startingPrice > 0
